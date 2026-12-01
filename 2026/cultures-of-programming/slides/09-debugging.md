@@ -64,12 +64,30 @@ only ten or so can be explained by errors in the software."
 - No state visibility
 
 ----------------------------------------------------------------------------------------------------
+- template: content
+- style: h1 { font-size:40pt; margin:0px 0px 20px 0px; } img { max-width:800px; margin-bottom:30px; }
+
+# Observing system state
+
+![](img/part9/pdp-10.jpg)
+
+---
+
+**BINAC (1949) connected to radio**
+
+"Al Auerbach said he’d quickly discovered that he  
+could tell whether the BINAC was running correctly  
+by the sounds coming out of the radio."
+
+----------------------------------------------------------------------------------------------------
 - template: image
 - class: smaller
 
 ![](img/part9/eniac-women2.jpg)
 
 # Debugging the ENIAC
+
+---
 
 Adele [Goldstine] was an active type of programmer, trying things very quickly.
 
@@ -87,22 +105,6 @@ out things logically before doing anything.
 - *fa-share* Testing against manually calculated trajectory
 - *fa-tape* Reprogramming to simplify (60 order code)
 - *fa-eye* Observing the state still matters
-
-----------------------------------------------------------------------------------------------------
-- template: content
-- style: h1 { font-size:40pt; margin:0px 0px 20px 0px; } img { max-width:800px; margin-bottom:30px; }
-
-# Observing system state
-
-![](img/part9/pdp-10.jpg)
-
----
-
-**BINAC (1949) connected to radio**
-
-"Al Auerbach said he’d quickly discovered that he  
-could tell whether the BINAC was running correctly  
-by the sounds coming out of the radio."
 
 ----------------------------------------------------------------------------------------------------
 - template: image
@@ -274,16 +276,15 @@ Engineering culture overtakes hackers
 ----------------------------------------------------------------------------------------------------
 - template: lists
 - class: nologo
-- style: h1 { font-size:34pt; letter-spacing:-1px; }
 
-# Mathematical culture at NATO conference
+# Cultures at the NATO conference
 
 ![](img/part9/algol68.jpg)
 
 **Shift from formal proofs  
 to development methodologies**
 
-## Logical type of programmer
+## Mathematical culture
 
 "There has been a very hectic trend towards development of [interactive programming systems]. Now this is certainly nice in a way, but it has its dangers ..
 My worry is that the facility of quick response leads to sloppy working habits ..
@@ -291,15 +292,243 @@ detrimental to the
 field as a whole." (Niklaus Wirth)
 
 ****************************************************************************************************
+- template: subtitle
+
+# Engineering
+## Exception handling
+
+----------------------------------------------------------------------------------------------------
+- template: lists
+- class: bigger
+
+# Who handles error conditions
+
+![](img/part9/ibm7090.jpg)
+
+## Early computers
+
+- Task for the programmer!
+- Inspect postmortem dump
+- Fix and run again!
+
+## Programming systems
+
+- Program can sometimes continue
+- Language support for recovery
+- LISP 1.5 (1962) and PL/1 (1964)
+
+----------------------------------------------------------------------------------------------------
+- template: content
+- class: two-column exndemo
+- style: pre { margin:20px 30px 20px 10px; padding:10px; font-weight:200 } pre strong { font-weight:900; }
+
+# Early exception handling
+
+**LISP 1.5 (1962)**
+
+```text
+ERRORSET
+  (ERROR (QUOTE BOOO))
+  1000 T NIL
+```
+
+- Returns `NIL` on error   
+  Recovery hacker's task
+- Subtleties! A-list, cons allocation & logging
+
+---
+
+**PL/1 (1964)**
+
+```text
+ON ENDFILE(SYSIN) GO TO DONE;
+LOOP: ...; GO TO LOOP;
+DONE: ;
+```
+
+- Global error handler  
+- 23 error conditions  
+- Mainly for hardware  
+
+<script>
+window.onload = function() {
+document.querySelectorAll(".exndemo pre code").forEach(el => {
+  const esc = el.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  el.innerHTML = esc.replace(/\b(ERRORSET|ERROR|ON)\b/g, "<strong>$1</strong>");
+});
+}
+</script>
+
+----------------------------------------------------------------------------------------------------
+- template: image
+- class: smaller2x
+- style: h1 { letter-spacing:-1px; font-size:32pt; }
+
+![](img/part9/jbg.png)
+
+# Modern exceptions (1975)
+
+Code block with handler  
+Custom and built-in types  
+Theoretical paper only!
+
+
+---
+
+<br>
+
+**Termination behaviour**
+
+- `ESCAPE` - terminate
+- `NOTIFY` - never terminate
+- `SIGNAL` - handler defined
+
+
+----------------------------------------------------------------------------------------------------
+- template: icons
+
+# Exceptions
+## Language adoption (1970s)
+
+
+- *fa-gift* Clu work on methodology and encapsulation
+- *fa-ban* Adopts only the termination mode
+- *fa-bomb* Ada at US Department of Defense
+- *fa-square-check* Adds support for checked exceptions
+
+----------------------------------------------------------------------------------------------------
+- template: image
+- class: smaller
+
+![](img/part9/tolerance.png)
+
+# System structure<br> for fault tolerance
+
+(Brian Randell, 1975)
+
+Involved in Algol 68 and NATO SWE conferences
+
+---
+
+**Over-engineering technique**
+
+Choose first alternative that satisfies acceptance test
+
+****************************************************************************************************
+- template: subtitle
+
+# Engineering
+## Professionalization of testing
+
+----------------------------------------------------------------------------------------------------
+- template: image
+- class: smaller
+
+![](img/part9/methods.png)
+
+# Program test methods symposium (1972)
+
+Testing is art and lacks  
+solid foundations  
+
+Step toward maturity
+
+---
+
+**Bring communities together**
+
+- Large systems users
+- Correctness proof people
+
+----------------------------------------------------------------------------------------------------
+- template: image
+
+![](img/part9/huang.png)
+
+# Proofs and testing
+(Test selection, mid-70s)
+
+Tests can never show the absence of bugs, only their presence.
+
+---
+
+**Program not black box**
+
+Well-chosen tests can cover all functionality!
+
+
+----------------------------------------------------------------------------------------------------
+- template: lists
+- style: img { float:right; } h1 { font}
+
+# Professionalization (1970s)
+
+![](img/part9/art.png)
+
+## Testing discipline
+
+- New job titles (lead tester)  
+- New events and meetings  
+- New publications  
+- New testing tools  
+
+## Science of testing
+
+- Still requires personal  
+  hacker knowledge (1979)
+
+----------------------------------------------------------------------------------------------------
+- template: image
+
+![](img/part9/growth.png)
+
+# Destruction oriented period
+
+**Engineering view**  
+Testing is done to uncover new bugs
+
+**Managerial view**  
+Acceptance testing to verify functionality
+
+testing - engineering - build tools
+matehmatical debate
+-> managerial
+
+****************************************************************************************************
 - template: largeicons
 
-# Debugging
+# Engineering
 
-- *fa-cog* **xx**  
-  xxx
+- *fa-users* **Engineering emerges slowly**  
+  Algol 68 failure, NATO conference, industry
+
+- *fa-award* **Conceptual clarity takes time**  
+  Debugging, testing, exception handling
+
+- *fa-suitcase* **Engineering culture practices**  
+  Building tools, industry events and writing
+
+----------------------------------------------------------------------------------------------------
+- template: lists
+
+# The debugging paradox
+
+![](img/part9/moth.jpg)
+
+## Debugging today
+
+- Hacker knowledge required
+- Not that different from 60s!
+- Some new tools exist...
+
+## Testing revolution
+
+- Multiple conceptual and practical revolutions!
+- "Test" as an entity shared by cultures?
+- Mathematicians, engineers, managers contribute
 
 ****************************************************************************************************
 - template: subtitle
 
 # Cultures of Programming
-## [<i class="fa fa-house"></i> Home](/) &nbsp;&nbsp;  [<i class="fa fa-arrow-right"></i>Continue to Part 8](09-xx.html)
+## [<i class="fa fa-house"></i> Home](/) &nbsp;&nbsp;  [<i class="fa fa-arrow-right"></i>Continue to Part 10](10-repertoire.html)

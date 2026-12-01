@@ -32,7 +32,9 @@ _<i class="fa-brands fa-bluesky"></i>_ [@tomasp.net](https://bsky.app/profile/to
 - [**Part 6:** Interactive programming at MIT](06-mit.html)
 - [**Part 7:** Visions for the future of computing](07-visions.html)
 - [**Part 8:** Personal interactive programming](08-interactive.html)
-- [**Part 9:** xx](09-debugging.html)
+- [**Part 9:** Early days of debugging and testing](09-debugging.html)
+- [**Part 10:** Disciplinary repertoire of software engineering](10-repertoire.html)
+- [**Part 11:** Software development methodologies](11-methodologies.html)
 - (...)
 
 ****************************************************************************************************
