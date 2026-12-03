@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="360" fill="#fff"/>
+
+  <!-- 1 unit = 45px; total before = 10 units; accidental after = 1/10 -->
+
+  <!-- 9 : 1 -->
+  <text x="20" y="62" font-size="16" font-weight="bold" fill="#000">9 : 1</text>
+  <rect x="90" y="30" width="405" height="20" fill="#000" stroke="#000"/>
+  <rect x="495" y="30" width="45" height="20" fill="url(#hatch)" stroke="#000"/>
+  <rect x="90" y="58" width="405" height="20" fill="#000" stroke="#000"/>
+  <rect x="495" y="58" width="4.5" height="20" fill="url(#hatch)" stroke="#000"/>
+
+  <!-- 1 : 1 -->
+  <text x="20" y="162" font-size="16" font-weight="bold" fill="#000">1 : 1</text>
+  <rect x="90" y="130" width="225" height="20" fill="#000" stroke="#000"/>
+  <rect x="315" y="130" width="225" height="20" fill="url(#hatch)" stroke="#000"/>
+  <rect x="90" y="158" width="225" height="20" fill="#000" stroke="#000"/>
+  <rect x="315" y="158" width="22.5" height="20" fill="url(#hatch)" stroke="#000"/>
+
+  <!-- 1 : 9 -->
+  <text x="20" y="262" font-size="16" font-weight="bold" fill="#000">1 : 9</text>
+  <rect x="90" y="230" width="45" height="20" fill="#000" stroke="#000"/>
+  <rect x="135" y="230" width="405" height="20" fill="url(#hatch)" stroke="#000"/>
+  <rect x="90" y="258" width="45" height="20" fill="#000" stroke="#000"/>
+  <rect x="135" y="258" width="40.5" height="20" fill="url(#hatch)" stroke="#000"/>
+  <!-- legend -->
+  <rect x="90" y="318" width="16" height="16" fill="#000" stroke="#000"/>
+  <text x="114" y="331" font-size="14" fill="#000">essential complexity</text>
+  <rect x="300" y="318" width="16" height="16" fill="url(#hatch)" stroke="#000"/>
+  <text x="324" y="331" font-size="14" fill="#000">accidental complexity</text>
+</svg>

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Cultures of Programming - Part 11 - Software development methodologies</title>
+		<link rel="stylesheet" href="reveal/reveal.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<link rel="stylesheet" href="img/fonts/futura.css">
+		<style type="text/css">
+			.reveal .slide-background { background:#F1DEC2; }
+		</style>
+		<style type="text/css">
+			@import url('https://fonts.googleapis.com/css2?family=Felipa&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+			/*
+			dark blue #153374
+			light blue #2C68AC
+			beige #F1DEC2
+			*/
+			.reveal .slides {
+				text-align:left;
+				color:#153374;
+			}
+			section {
+				height:620px; /* 700-60 */
+				width:900px !important; /* 960-60 */
+				padding:40px 30px 40px 30px;
+			}
+			.overview section {
+				width:960px !important;
+			}
+			h1 {
+				font:400 46pt 'Futura Std', serif;
+				padding:0px;
+				margin:0px;
+				color:#153374;
+				line-height:1.15em;
+			}
+			h2 {
+				font:300 40pt 'Futura Std', serif;
+				line-height:1.2em;
+				padding:0px;
+				margin:0px 0px 50px 0px;
+			}
+			p, li {
+				font:300 32pt 'Futura Std', sans-serif;
+				margin:0px;
+				padding:0px;
+			}
+			h3 {
+				font:600 30pt 'Futura Std', sans-serif;
+				color:yellow;
+				margin:0px;
+				padding:0px;
+			}
+			strong {
+				font-weight:500;
+			}
+			a {
+				text-decoration:none;
+				color:#2C68AC;
+			}
+			a:hover, a:active {
+				color:#2C68AC;
+			}
+
+			blockquote p {
+				font-style:italic;
+			}
+
+			p code, li code {
+				font:400 22pt 'Roboto Mono', monospace;
+			}
+			pre {
+				background:#2C68AC;
+				border-radius:20px;
+			}
+			pre code {
+				font:400 17pt 'Roboto Mono', monospace;
+			}
+			pre code.hljs {
+				color:white;
+				background:transparent;
+			}
+			.smallcode pre code {
+				font-size:12pt;
+			}
+
+			pre {
+				margin:25px 0px 25px 50px;
+			}
+
+			.hljs-comment { color:yellow !important; }
+
+			i { width:56px; text-align:left; }
+
+			.math { font-size:20pt; }
+
+			.lists p, .lists li { font-size:26pt; color:#2C68AC; }
+			.lists ul { margin:10px 0px 40px 40px; padding:0px; }
+			.lists p { margin:10px 0px 40px 0px; }
+			.lists h1 { margin-bottom:40px; }
+			.lists h2 { margin:0px; padding:0px; font:300 30pt 'Roboto', sans-serif; }
+			.lists .decor { margin-top:20px; float:right; max-width:350px; max-height:400px; border:3px solid black; }
+			.lists .decor pre { margin:15px; padding:0px; }
+			.reveal .lists .body img { border:3px solid black; margin-top:20px; float:right; max-width:280px; max-height:350px; }
+			.reveal .lists.bigger .body img { max-width:340px; max-height:350px; }
+      .reveal .lists.bigger2x .body img { max-width:400px; max-height:400px; }
+			.reveal .lists.smaller .body img { max-width:200px; max-height:200px; }
+			.reveal .lists.noborder .body img { border-style:none; }
+			.lists.condensed p, .lists.condensed li { font-size:24pt }
+			.lists.condensed p { margin:5px 0px 20px 0px; }
+			.lists.condensed h2 { font-size:28pt; }
+			.lists.condensed h1 { margin-bottom: 20px; }
+
+			.content h1 { margin-bottom:40px; }
+			.content h2 { margin-top:-40px; }
+			.content h3 { font-size:32pt; margin-bottom:20px; margin-top:40px; }
+			.content p { margin-bottom:20px; color:#2C68AC; }
+			.content p strong { color:#153374; }
+      .content p em { font-weight:400; font-style:normal; }
+			.content.two-column p { margin-bottom:5px; }
+			.content p, .content li { font-size:26pt; }
+			.content.condensed h1 { margin-bottom:10px; }
+			.content.condensed p, .content.condensed li { font-size:22pt; }
+			.content.two-column .body div { width:450px; float:left; }
+			.content.three-column .body div { width:280px; margin-left:10px; margin-right:10px; float:left; }
+			.content.three-column img { max-width:240px; text-align:center; }
+			.content.three-column.smaller img { max-width:140px; text-align:center; margin-left:40px; }
+			.content img { max-width:100%; max-height:450px; border:3px solid black; }
+			.content.two-column img { max-width:70%; margin-top:20px; margin-left:0px; }
+			.content.noborder img { border-style:none; }
+			.content.three-column h3, .content.two-column h3 { margin-bottom:5px; margin-top:0px; }
+
+			.largeicons p, .largeicons li { font-size:28pt; }
+			.largeicons h2, .icons h2 { margin-bottom:0px; margin-top:10px; font-size:34pt; }
+			.largeicons li, .icons li { list-style-type:none; padding:0px; margin:15px 0px 15px 0px; color:#2C68AC; }
+			.largeicons ul, .icons ul { margin:50px 0px 0px 0px;padding:0px; }
+			.largeicons i.placeholder, .icons i.placeholder { width:65px; display:inline-block; }
+
+			.title h1 { margin-bottom:40px; font-size:40pt; font-weight:400 }
+			.title h2 { margin-top:-20px; font-size:34pt; font-weight:200; color:#2C68AC; }
+			.title li { font-size:30pt; margin-bottom:20px; }
+			.title .body { position:absolute; bottom:0px; width:900px; }
+			.title .body p { margin:0px 0px 20px 0px; padding:0px; font-size:26pt; }
+			.title i { font-size:80%; width:32px; margin:0px 0px 0px 4px; }
+      .title.blue h1, .title.blue h2, .title.blue p { color:#F1DEC2; }
+      .title.blue a { color:#F1DEC2; text-decoration:underline; }
+
+			.image .body1 { width:520px;margin-right:30px;height:620px;float:left;text-align:center; }
+			.image .body1 img { max-width:500px;max-height:500px; border:5px solid black; }
+			.image h1 { font-size:32pt; margin-bottom:30px; }
+			.image p { margin-top:20px; font-size:26pt; color:#2C68AC; }
+			.image .citation p { margin-top:-25px; margin-bottom:30px; }
+			.image.smaller .body1 { width:460px; }
+			.image.smaller .body1 img { max-width:440px; }
+      .image.smaller2x .body1 { width:400px; }
+			.image.smaller2x .body1 img { max-width:400px; }
+			.image.larger .body1 { width:570px; }
+			.image.larger .body1 img { max-width:550px; }
+			.image.noborder img { border-style:none; }
+			.image li { margin:0px; font-size:26pt; }
+			.image ul { position:relative; left:35px; }
+
+			.code .body1 { width:520px;margin-right:30px;height:620px;float:left;}
+			.code h1 { font-size:32pt; margin-bottom:30px; }
+			.code h2 { font-size:32pt; margin-top:-30px; color:yellow; font-weight:400; }
+			.code p { margin-top:20px; font-size:26pt; color:#2C68AC; }
+			.code p strong { color:#153374; }
+			.code .citation p { margin-top:-25px; margin-bottom:30px; }
+			.code.smaller .body1 { width:460px; }
+			.code.larger .body1 { width:580px; }
+			.code pre { margin-left:0px; padding:20px; }
+
+			section.subtitle { height:auto; }
+			section.subtitle .body { padding:215px 0px 215px 0px; }
+			section.subtitle h1 { font-size:55pt; font-family:Felipa; margin-bottom:12px; }
+			section.subtitle h2 { font-size:35pt; font-family:Felipa; }
+
+			.mfflogo { position:absolute; right:30px; bottom:0px; width:140px; border-style:none !important; }
+			.nologo .mfflogo { display:none; }
+			@media print { .mfflogo { right:0px; bottom:0px; width:100px; } }
+		</style>
+	</head>
+	<body>
+
+		<div class="reveal">
+			<div class="slides">
+				<section><section class="title blue slide1"data-background="img/part11/mitre-blue.jpg" ><h1>Software development methodologies</h1>
+<h2>Cultures of Programming &mdash; Part <em>11</em></h2>
+<div class="body">
+<p><strong>Tomas Petricek</strong>, Charles University, Prague</p>
+<p><em><i class="fa fa-envelope"></i></em> <a href="mailto:tomas@tomasp.net">tomas@tomasp.net</a><br />
+<em><i class="fa fa-globe"></i></em> <a href="https://tomasp.net">https:/<span style="margin:0px 0px 0px -12px">/</span>tomasp.net</a><br />
+<em><i class="fa-brands fa-bluesky"></i></em> <a href="https://bsky.app/profile/tomasp.net">@tomasp.net</a></p>
+</div>
+<style>.slide1 h2 em { font-style:normal; letter-spacing:-8px; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide2"><div class="body">
+<h1>Management</h1>
+<h2>Industrial software production</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide3"><div class="body">
+<div>
+<p><img src="img/part11/sage.jpg" alt="" /></p>
+<p><strong>Semi-Automatic Ground Environment (SAGE)</strong><br />
+Largest software system written by far (1950s)</p>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide4"><div class="body1">
+<p><img src="img/part11/production.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Production of Large Computer Programs</h1>
+<div class="citation">
+<p>(Benington, 1956)</p>
+</div>
+<p>Separate specification, coding and testing phases</p>
+<p>Testing in isolation to<br />
+match specifications</p>
+<p><strong>Largely unknown!</strong></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide5"><div class="body">
+<div>
+<p><img src="img/part11/cartoon.png" alt="" /></p>
+<p><strong>Industry crisis and managerial response (1960s)</strong><br />
+Growing demand and limited workforce<br />
+Training, education, team structuring</p>
+</div>
+</div>
+<style>.slide5 img { max-height:400px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide6"><h1>Industry crisis</h1>
+<h2>Managerial response</h2>
+<ul>
+<li><i class='fa fa-industry'></i> Industrialize the programming process</li>
+<li><i class='fa fa-hat-wizard'></i> Move away from black art of programming</li>
+<li><i class='fa fa-cogs'></i> Programmer as a controlled unit</li>
+<li><i class='fa fa-user-tie'></i> Harlan Mills' Chief Programmer Teams</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide7"><div class="body1">
+<p><img src="img/part11/nato.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>NATO Conferences on Software Engineering</h1>
+<div class="citation">
+<p>(1968, 1969)</p>
+</div>
+<p>Systems software makers<br />
+languages, operating systems</p>
+<p><strong>From formal models to programming methodology</strong></p>
+<p>Disagreement on what next!</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image larger slide8"><div class="body1">
+<p><img src="img/part11/waterfall.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Waterfall</h1>
+<p>Development as a series of phases</p>
+</div>
+<div class="fragment">
+<p><strong>Multiple origins</strong></p>
+<p>Air Force hardware manuals, systems development lifecycle, MITRE</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide9"><h1>Royce (1970)</h1>
+<h2>Managing the Development of Large Software Systems</h2>
+<ul>
+<li><i class='fa fa-water'></i> Waterfall misattributed and named later</li>
+<li><i class='fa fa-diagram-project'></i> Typical product of managerial culture</li>
+<li><i class='fa fa-x-ray'></i> Royce agrees, but suggests improvements</li>
+<li><i class='fa fa-file-invoice-dollar'></i> Having to go back is too expensive!</li>
+</ul>
+<style>.slide9 h2 { letter-spacing:-1.5px; font-size:32pt; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image larger slide10"><div class="body1">
+<p><img src="img/part11/twice.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Do it twice!</h1>
+<p><strong>Learn from a small pilot version of critical components</strong></p>
+<p>Later described by Fred Brooks as
+"throw one away"</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image larger slide11"><div class="body1">
+<p><img src="img/part11/customer.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Involve the customer early</h1>
+<p><strong>Hold project reviews throughout, not just hand off at the end</strong></p>
+<p>Participatory design and Agile methods</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide12"><div class="body1">
+<p><img src="img/part11/boys.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Contentious history of computer programmers</h1>
+</div>
+<div class="fragment">
+<p><strong>Continual industry crisis</strong></p>
+<p>...in one of the most profitable industries of all time!</p>
+<p>Useful narrative to maintain?</p>
+<p>Struggle for control between managers, engineers &amp; hackers</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide13"><div class="body">
+<h1>Management</h1>
+<h2>Revisiting the development process</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image nologo slide14"><div class="body1">
+<p><img src="img/part11/spiral.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Spiral model</h1>
+<p><strong>Barry Boehm</strong></p>
+<ul>
+<li>Academic background</li>
+<li>Popularized Waterfall</li>
+<li>Industry expert</li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>Managerial project</strong></p>
+<p>Process with diagram, milestones, deliverables</p>
+<p><strong>Risk management drives the process</strong></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide15"><div class="body">
+<h1>Christiane Floyd</h1>
+<img src="img/part11/floyd.jpg"/>
+<div>
+<h2>Scandinavian approach</h2>
+<ul>
+<li>Two field trips in 1986</li>
+<li>Participatory design and unions</li>
+<li>Inspired Human-Computer Interaction</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Development process</h2>
+<p>Software Technology for Evolutionary Participative
+System Development (STEPS)</p>
+</div>
+</div>
+<style>.slide15 .body img { position:relative; top:-40px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide16"><div class="body1">
+<p><img src="img/part11/outline.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Paradigm change</h1>
+<p><strong>Product-oriented</strong></p>
+<p>Following NATO conferences<br />
+Built according to specification
+Specification assumed</p>
+</div>
+<div class="fragment">
+<p><strong>Process-oriented</strong></p>
+<p>Emerges from communication, learning, evolution</p>
+</div>
+<div class="fragment">
+<p><strong>Humanistic process</strong><br />
+Early and unknown</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide17"><h1>The New New Product Development Game</h1>
+<div class="body">
+<div>
+<p><img src="img/part11/canon.jpg" alt="" /></p>
+<p><em>Harvard Business Review,<br />
+Takeuchi, Nonaka (1986)</em></p>
+<p><strong>Old sequential process won't get the job done</strong></p>
+<p>New products at Fuji, Honda, Canon, Xerox</p>
+</div>
+<div class="fragment">
+<p>[Like rugby] where a team tries to go the distance<br />
+as a unit, passing the ball back and forth.</p>
+</div>
+</div>
+<style>.slide17 h1 { letter-spacing:-1px; font-size:38pt; } .slide17  img { float:right; max-width:500px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide18"><div class="body1">
+<p><img src="img/part11/scrum1.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>SCRUM develop&shy;ment methodology</h1>
+<div class="citation">
+<p>(Schwaber, 1995)</p>
+</div>
+<p><strong>Adapted for software</strong></p>
+<p>Compared with waterfall and spiral</p>
+<ul>
+<li>More responsive</li>
+<li>Flexible teams</li>
+</ul>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide19"><h1>SCRUM development methodology</h1>
+<div class="body">
+<div>
+<p><img src="img/part11/scrum2.png" alt="" /></p>
+<p><strong>Flexible and adaptable, but managerial</strong><br />
+Same problems as Floyd, but different thinking<br />
+Process gets refined and specific in the 2000s</p>
+</div>
+</div>
+<style>.slide19 img { max-width:700px; } .slide19  h1 { font-size:40pt; margin-bottom:20px; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide20"><div class="body">
+<h1>Engineering</h1>
+<h2>Taking over the process</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide21"><div class="body1">
+<p><img src="img/part11/xp.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>eXtreme Programming</h1>
+<div class="citation">
+<p>(Kent Beck, 1999)</p>
+</div>
+<p><strong>Engineering perspective</strong></p>
+<p>Immediate feedback<br />
+known from Smalltalk</p>
+<p>Based on experience from Chrysler Comprehensive Compensation System (C3)</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide22"><h1>eXtreme Programming</h1>
+<h2>Development practices</h2>
+<ul>
+<li><i class='fa fa-code'></i> Coding as the key activity throughout</li>
+<li><i class='fa fa-user-tag'></i> "Customer" an actual employed person</li>
+<li><i class='fa fa-keyboard'></i> Pair programming, refactoring, legibility</li>
+<li><i class='fa fa-circle-check'></i> Write tests before any code (TDD)</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists bigger2x slide23"><div class="body">
+<h1>TDD as a scientific method</h1>
+<img src="img/part11/optics.jpg"/>
+<div>
+<h2>Hypothesis testing loop</h2>
+<ul>
+<li>Hypothesis, experiment, observation, conclusion</li>
+<li>
+Write test, let it fail,<br />
+implement, refactor
+</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Theory falsification</h2>
+<ul>
+<li>Tests cannot prove correctness</li>
+<li>Program as the best possible hypothesis</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide24"><div class="body">
+<div>
+<p><img src="img/part11/agile.jpg" alt="" /></p>
+<p><strong>Agile software development (2001)</strong><br />
+TDD, XP, Scrum, Agile represent a new approach<br />
+Well-paid consultants from UK and US<br />
+Many ideas described by Christiane Floyd</p>
+</div>
+</div>
+<style>.slide24 img { max-height:400px; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="largeicons  slide25"><h1>Methodologies</h1>
+<ul>
+<li>
+<i class='fa fa-chart-line'></i> <strong>Looking for reliable and rigorous practice</strong><br />
+<i class="placeholder"></i>From industrial factories to the scientific method
+</li>
+<li>
+<i class='fa fa-diagram-project'></i> <strong>Managerial team structuring diagrams</strong><br />
+<i class="placeholder"></i>Typical artifact of the culture
+</li>
+<li>
+<i class='fa fa-microchip'></i> <strong>Cultures struggle for control</strong><br />
+<i class="placeholder"></i>From hackers to managers and later engineers
+</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide26"><div class="body">
+<h1>Cultures of Programming</h1>
+<h2><a href="/"><i class="fa fa-house"></i> Home</a> &nbsp;&nbsp;  <a href="12-xx.html"><i class="fa fa-arrow-right"></i>Continue to Part 12</a></h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section>
+			</div>
+		</div>
+
+		<script src="reveal/reveal.js"></script>
+		<link rel="stylesheet" href="reveal/plugin/highlight/style.css">
+		<script src="reveal/plugin/highlight/highlight.js"></script>
+		<script src="reveal/plugin/math/math.js"></script>
+		<script language="javascript" type="text/javascript">
+			Reveal.initialize({
+				plugins: [ RevealHighlight, RevealMath.KaTeX ],
+				hash:true,
+				pdfSeparateFragments: false,
+				transition:"none",
+				controls:false
+			});
+			websocket = new WebSocket("ws://" + window.location.host + "/websocket");
+			websocket.onmessage = function (evt) {
+				window.setTimeout(function(){ window.location.reload(); }, 1000);
+			};
+		</script>
+
+	</body>
+</html>
