@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Functions, trees, processes (NPRG086)</title>
+		<link rel="stylesheet" href="reveal/reveal.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<style type="text/css">
+
+ 			@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&family=Roboto:ital,wght@0,100;0,300;0,700;1,100&family=Titillium+Web:wght@200;400;600&display=swap');
+			.reveal .slides {
+				text-align:left;
+				xbackground:yellow;
+				color:#003657;
+			}
+			section {
+				height:620px; /* 700-60 */
+				width:900px !important; /* 960-60 */
+				padding:40px 30px 40px 30px;
+			}
+			.overview section {
+				width:960px !important;
+			}
+			h1 {
+				font:600 44pt 'Titillium Web', sans-serif;
+				padding:0px;
+				margin:0px;
+				color:#d22d40;
+				line-height:1.2em;
+			}
+			h2 {
+				font:200 40pt 'Titillium Web', sans-serif;
+				line-height:1.2em;
+				padding:0px;
+				margin:0px 0px 50px 0px;
+			}
+			p, li {
+				font:100 30pt 'Roboto', sans-serif;
+				margin:0px;
+				padding:0px;
+			}
+      p em, li em {
+        color:#d22d40;
+        font-style:normal;
+      }
+			h3 {
+				font:700 30pt 'Roboto', sans-serif;
+				margin:0px;
+				padding:0px;
+			}
+			h3 em {
+				font-style:normal;
+				font-weight:300;
+			}
+			strong {
+				font-weight:300;
+			}
+			a {
+				text-decoration:none;
+				color:#0065A0;
+			}
+			a:hover, a:active {
+				color:#0081CC;
+			}
+
+			blockquote p {
+				font-style:italic;
+			}
+
+			p code, li code {
+				font:400 22pt 'Roboto Mono', monospace;
+			}
+			pre code {
+				font:400 17pt 'Roboto Mono', monospace;
+			}
+			.smallcode pre code {
+				font-size:15pt;
+			}
+
+			pre {
+				margin:25px 0px 25px 50px;
+			}
+
+			.hljs-comment { color:#008000 !important; }
+
+			i { width:56px; text-align:left; }
+
+			.math { font-size:20pt; }
+
+			.lists p, .lists li { font-size:26pt; }
+			.lists ul { margin:10px 0px 40px 40px; padding:0px; }
+			.lists p { margin:10px 0px 40px 0px; }
+			.lists h1 { margin-bottom:40px; }
+			.lists h2 { margin:0px; padding:0px; font:300 30pt 'Roboto', sans-serif; }
+			.lists .decor { margin-top:20px; float:right; max-width:350px; max-height:400px; border:3px solid black; }
+			.lists .decor pre { margin:15px; padding:0px; }
+			.reveal .lists .body img { border:3px solid black; margin-top:20px; float:right; max-width:280px; max-height:350px; }
+			.reveal .lists.bigger .body img { max-width:340px; max-height:350px; }
+			.reveal .lists.smaller .body img { max-width:200px; max-height:200px; }
+			.reveal .lists.noborder .body img { border-style:none; }
+			.lists.condensed p, .lists.condensed li { font-size:24pt }
+			.lists.condensed p { margin:5px 0px 20px 0px; }
+			.lists.condensed h2 { font-size:28pt; }
+			.lists.condensed h1 { margin-bottom: 20px; }
+
+
+			.content h1 { margin-bottom:40px; }
+			.content h2 { margin-top:-40px; }
+			.content h3 { font-size:26pt; margin-bottom:20px; margin-top:0px; } /* was 40px */
+			.content p { margin-bottom:20px; }
+			.content p, .content li { font-size:26pt; }
+			.content.condensed h1 { margin-bottom:10px; }
+			.content.condensed p, .content.condensed li { font-size:22pt; }
+			.content.two-column .body div { width:450px; float:left; }
+			.content.three-column .body div { width:280px; margin-left:10px; margin-right:10px; float:left; }
+			.content.two-column pre, .content.two-column blockquote { margin-left:0px; }
+			.content.three-column img { max-width:200px; text-align:center; }
+			.content.three-column.smaller img { max-width:140px; text-align:center; margin-left:40px; }
+			.content img { max-width:100%; max-height:450px; border:3px solid black; }
+			.content.noborder img { border-style:none; }
+			.content.three-column h3, .content.two-column h3 { margin-bottom:30px; margin-top:0px; }
+
+			.largeicons p, .largeicons li { font-size:26pt; }
+			.largeicons h2, .icons h2 { margin-bottom:0px; }
+			.largeicons li, .icons li { list-style-type:none; padding:0px; margin:15px 0px 15px 0px; }
+			.largeicons ul, .icons ul { margin:50px 0px 0px 0px;padding:0px; }
+			.largeicons i.placeholder, .icons i.placeholder { width:65px; display:inline-block; }
+
+			.title h1 { margin-bottom:40px; }
+			.title h2 { margin-top:-40px; font-weight:200; }
+      .title p em { color:#003657; }
+			.title.swapped h1 { font-size:34pt; font-weight:200; margin-top:20px; }
+			.title.swapped h2 { margin-top:-30px; color:#d22d40; font-weight:400; }
+			.title h2 strong { font-weight:400; }
+			.title .body { position:absolute; bottom:40px; width:900px; }
+			.title .body p { margin:0px 0px 20px 0px; padding:0px; font-size:24pt; }
+			.title i { font-size:80%; width:32px; margin:0px 0px 0px 4px; }
+
+			.image .body1 { width:520px;margin-right:30px;height:620px;float:left;text-align:center; }
+			.image .body1 p { margin:50px 0px 0px 0px; }
+			.image .body1 img { max-width:500px;max-height:500px; border:3px solid black; }
+			.image h1 { font-size:32pt; margin-bottom:30px; }
+			.image h2 { font-size:32pt; margin-top:-30px; color:#d22d40; font-weight:400; }
+			.image p { margin-top:20px; font-size:26pt; }
+			.image .citation p { margin-top:-25px; margin-bottom:30px; }
+      .image.bigger .body1 { width:560px; }
+			.image.bigger .body1 img { max-width:540px; }
+			.image.smaller .body1 { width:460px; }
+			.image.smaller .body1 img { max-width:440px; }
+			.image.smaller2x .body1 { width:420px; }
+			.image.smaller2x .body1 img { max-width:380px; }
+			.image.noborder img { border-style:none; }
+			.image li { margin:0px; font-size:26pt; }
+			.image ul { position:relative; left:35px; }
+
+			.code .body1 { width:520px;margin-right:30px;height:620px;float:left;}
+			.code h1 { font-size:32pt; margin-bottom:30px; }
+			.code h2 { font-size:32pt; margin-top:-30px; color:#d22d40; font-weight:400; }
+			.code p { margin-top:20px; font-size:26pt; }
+			.code li { margin:0px; font-size:26pt; }
+			.code ul { position:relative; left:35px; }
+			.code .citation p { margin-top:-25px; margin-bottom:30px; }
+			.code.smaller .body1 { width:460px; }
+      .code.larger .body1 { width:560px; }
+
+			section.subtitle { height:auto; }
+			section.subtitle .body { padding:215px 0px 215px 0px; }
+
+			.mfflogo { position:absolute; right:30px; bottom:0px; width:120px; border-style:none !important; }
+			.nologo .mfflogo { display:none; }
+			@media print { .mfflogo { right:0px; bottom:0px; width:100px; } }
+
+			/* DECK-SPECIFIC */
+			#qr { position:absolute; right:-50px; bottom:-30px; width:150px; border:60px solid white; }
+		</style>
+	</head>
+	<body>
+
+		<div class="reveal">
+			<div class="slides">
+				<section><section class="title  slide1"><h1>NPRG086: <strong>Functions, trees, processes</strong></h1>
+<h2>Representing data and computations as trees</h2>
+<div class="body">
+<p><strong>Tomáš Petříček</strong>, 204 (2nd floor)<br />
+<em><i class="fa fa-envelope"></i></em> <a href="mailto:petricek@d3s.mff.cuni.cz">petricek@d3s.mff.cuni.cz</a><br />
+<em><i class="fa-brands fa-bluesky"></i></em> <a href="https://bsky.app/profile/tomasp.net">@tomasp.net</a><br />
+<em><i class="fa fa-globe"></i></em> <a href="https://tomasp.net"><a href="https://tomasp.net">https://tomasp.net</a></a></p>
+</div>
+<style>.slide1 h1 { font-size:42pt; } .slide1  h2 { font-size:35pt; margin-top:-30px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide2"><div class="body1">
+<p><img src="img/trees/wirth.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Data + Computation</h1>
+<p><strong>Modelling computation</strong></p>
+<p>Functions, subroutines, monads, effects</p>
+<p><strong>Modelling data</strong></p>
+<p>File systems, database structures, documents</p>
+<p><em>Vectors, matrices,<br />
+trees, graphs?</em></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide3"><div class="body">
+<h1>Caveat</h1>
+<h2>When Data = Computation</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide4"><h1>Caveat</h1>
+<h2>Data = Computation</h2>
+<ul>
+<li><i class='fa fa-list-ol'></i> Foundations of mathematics (1931)</li>
+<li><i class='fa fa-mobile-retro'></i> Universal Turing machine &amp; function (1936)</li>
+<li><i class='fa fa-right-long'></i> Church numerals and data as functions (1935)</li>
+<li><i class='fa fa-tape'></i> Stored programs on EDVAC/ENIAC (1945)</li>
+<li><i class='fa fa-cogs'></i> LISP and the eval function (1959)</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide5"><div class="body1">
+<p><img src="img/trees/goedel.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Kurt Gödel</h1>
+<p><strong>Incompleteness</strong></p>
+<p>There is a sentence the system can neither prove nor refute</p>
+<p>Formulas and proofs encoded as numbers</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide6"><div class="body1">
+<p><img src="img/trees/kleene.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Church and Kleene</h1>
+<p>Everything is a function in the <span class="math">\(\lambda\)</span>-calculus</p>
+<p>How to encode arithmetic in it?</p>
+<p><strong>Enables proof of undecidability</strong></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists bigger slide7"><div class="body">
+<h1>Stored program machines</h1>
+<img src="img/trees/eniac.gif"/>
+<div>
+<h2>Programming the ENIAC</h2>
+<ul>
+<li>New configuration for each program</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Architecture for the EDVAC</h2>
+<ul>
+<li>John von Neumann's report</li>
+<li>Store program in the memory!</li>
+<li>Knew of Turing but likely no influence</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Stored program machines</h2>
+<ul>
+<li>Reprogramming the ENIAC</li>
+<li>EDSAC (Cambridge) and EDVAC (US)</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide8"><div class="body1">
+<p><img src="img/trees/turing.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Universal Machine</h1>
+<p><strong>Turing machine (1936)</strong></p>
+<ul>
+<li>Encode table that defines the Turing machine as a number</li>
+<li>Universal machine runs according to the number</li>
+</ul>
+<p><strong>Used to prove undecidability</strong></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide9"><div class="body1">
+<p><img src="img/trees/eval.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Eval function in LISP</h1>
+<p>Universal function as<br />
+in recursion theory</p>
+<p><strong>m-expressions notation</strong></p>
+<p><code>UPPER CASE</code> for data<br />
+<code>lower case</code> for code</p>
+<p><strong>Inserts <code>QUOTE</code> during trans&shy;lation to s-expressions</strong></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide10"><h1>Data = Computation</h1>
+<h2>Are they monsters?</h2>
+<ul>
+<li><i class='fa fa-ban'></i> Type theory tries to prohibit self-referential use</li>
+<li><i class='fa fa-trash-can'></i> "Gödel's theorems have had absolutely no use"</li>
+<li><i class='fa fa-lightbulb'></i> Usefulness a surprise for McCarthy</li>
+<li><i class='fa fa-microchip'></i> Intentional feature in EDVAC design</li>
+<li><i class='fa fa-memory'></i> "no-execute" memory page flag</li>
+<li><i class='fa fa-database'></i> SQL injection and cross-site scripting</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide11"><div class="body">
+<h1>Expressions</h1>
+<h2>Representing computation</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x nologo slide12"><div class="body1">
+<p><img src="img/trees/burroughs.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Truth function evaluator</h1>
+<div class="citation">
+<p>(Burroughs, mid-1950s)</p>
+</div>
+<p><strong>Evaluates truth functions</strong> (negation, conjunction, disjunction, implication, ...)</p>
+<p>"The formula must be expressed in Lukasiewicz' parenthesis-free notation.
+Its advantages are that no parentheses are needed and that it can be mechanized."</p>
+<p><em>Stack-based evaluator</em></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide13"><div class="body">
+<h1>Early parsing techniques</h1>
+<img src="img/trees/schluss.png"/>
+<div>
+<h2>Heinz Rutishauer (1951)</h2>
+<ul>
+<li>Z4 at ETH Zurich, later Algol</li>
+<li>Algebraic language like Short Code</li>
+<li>Match outer-most parentheses...</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Corrado Böhm (1951)</h2>
+<ul>
+<li>Also ETH but independent!</li>
+<li>Process expression in a single pass</li>
+<li>Parenthesized vs. priority-based</li>
+<li>Store nodes with reference to parent</li>
+</ul>
+<!--
+c.f. knuth-trabb-pardo-1976.pdf
+-->
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide14"><h1>Knuth &amp; Trabb Pardo</h1>
+<div class="body">
+<div>
+<p><img src="img/trees/ktp.png" alt="" /></p>
+<p><strong>Written with 1976 hindsight</strong></p>
+</div>
+</div>
+<style>.slide14 img { max-width:750px; } .slide14  h1 { margin-bottom:10px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide15"><div class="body1">
+<p><img src="img/trees/lt.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Logic Theory Machine</h1>
+<div class="citation">
+<p>(Newell &amp; Simon, 1956)</p>
+</div>
+<p><em>"System capable of discovering proofs for theorems in symbolic logic"</em></p>
+<p><strong>Formula as a "tree"</strong></p>
+<p>Symbolic AI system, inspired work on LISP</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide16"><div class="body">
+<h1>Expression (trees) in LISP</h1>
+<img src="img/trees/lisp.jpg"/>
+<div>
+<h2>Recursive functions (1960)</h2>
+<p>S-expressions are then defined as follows:</p>
+<ol>
+<li>Atomic symbols are S-expressions.</li>
+<li>If <span class="math">\(e_1\)</span> and <span class="math">\(e_2\)</span> are S-expres, so is <span class="math">\((e_1 \cdot e_2)\)</span>.</li>
+</ol>
+<p>We can represent lists using S-expres.</p>
+</div>
+<div class="fragment">
+<h2>Mathematical basis (1963)</h2>
+<p>Another useful recursive construction is:<br />
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="math">\(S = A \oplus S \times S\)</span><br />
+Thus we have the set of S-expressions on the<br />
+alphabet <span class="math">\(A\)</span> which we may denote by <span class="math">\(sexp(A)\)</span>.</p>
+</div>
+</div>
+<style>.slide16 ol { margin:-30px 0px 0px 0px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide17"><h1>Algol - Zurich meeting (1958)</h1>
+<div class="body">
+<div>
+<p><strong>Perlis (1978) on Algol history</strong></p>
+<p>"Several suggestions could not be taken up during the meeting period, either because of
+their peripheral importance or because no acceptably precise syntax and semantics for
+them could be found. Trees, lists, and recursion fall in these categories."</p>
+<p><em>IAL / Algol 60 only had numerical types,<br />
+Booleans and subscripted variables</em></p>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists nologo slide18"><div class="body">
+<h1>Developing terminology (1960s)</h1>
+<img src="img/trees/tower.jpg"/>
+<div>
+<h2>Sequential formula translation</h2>
+<p>"The syntax of Algol is .. a sequence of states indicated
+by an element called<br />
+<strong>cellar</strong> [<em>stack</em>]. Transitions are controlled by admissible
+state-symbol pairs which may be represented by a transition matrix."</p>
+</div>
+<div class="fragment">
+<h2>Syntax directed compiler (1961)</h2>
+<ul>
+<li>"The process is to diagram the string of symbols according to syntax"</li>
+<li>To <strong>diagram</strong> [<em>build a parse tree</em>] from linguistics</li>
+</ul>
+<!--
+https://dl.acm.org/doi/pdf/10.1145/366959.366968
+Samelson & Bauer, "Sequential formula translation"
+and
+https://dl.acm.org/doi/pdf/10.1145/366062.366083
+Irons, "A syntax directed compiler for ALGOL 60"
+chomsky - diagram
+-->
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide19"><div class="body">
+<h1>Developing terminology (1960s)</h1>
+<img src="img/trees/apl.jpg"/>
+<div>
+<h2>Iverson (1962)</h2>
+<p><em>A Programming Language</em> - "Ordered trees"</p>
+</div>
+<div class="fragment">
+<h2>McCarthy (1962)</h2>
+<p><em>Towards a mathematical science of computation</em><br />
+"Abstract Syntax of Programming Languages"</p>
+</div>
+<div class="fragment">
+<h2>Landin (1966)</h2>
+<p><em>The next 700 programming languages</em><br />
+"Abstract ISWIM is a "tree language" of<br />
+which logical ISWIM is one linearization"</p>
+</div>
+</div>
+<style>.slide19 p { font-size:23pt; } .slide19  h2 { margin:5px; font-size:26pt; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide20"><h1>Expression trees</h1>
+<h2>Representing code as data</h2>
+<ul>
+<li><i class='fa fa-pen-nib'></i> The term <em>tree</em> comes after the fact</li>
+<li><i class='fa fa-robot'></i> Origins in theory and symbolic AI</li>
+<li><i class='fa fa-tree'></i> Trees avoided for efficiency reasons</li>
+<li><i class='fa fa-memory'></i> Expression trees do not fit in memory!</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide21"><div class="body">
+<h1>Data</h1>
+<h2>Tree-structured information</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide22"><div class="body">
+<div>
+<p><img src="img/trees/comtran.png" alt="" /></p>
+<p><strong>Structured data representation (1950s)</strong><br />
+Computerizing physical records<br />
+Example COMTRAN data format card</p>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide23"><div class="body1">
+<p><img src="img/trees/ge645.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Time-sharing</h1>
+<p><strong>CTSS (1961)</strong></p>
+<p>Early prototype, retrofitted on top of existing system</p>
+<p><strong>Multics (1969)</strong></p>
+<p>Data management<br />
+and protection<br />
+Inspiration for UNIX</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists bigger slide24"><div class="body">
+<h1>From flat directories to trees</h1>
+<img src="img/trees/multics.png"/>
+<div>
+<h2>CTSS file system</h2>
+<ul>
+<li>One directory per user</li>
+<li>Contained in a master directory</li>
+<li>Groups given common directory</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Multics file system</h2>
+<ul>
+<li>
+<em>"The file structure consists of a basic tree hierarchy of files,
+across which links may be added to facilitate simple access to
+files elsewhere in the hierarchy."</em>
+</li>
+<li>Tree as an uncredited metaphor</li>
+<li>Technically a graph!</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide25"><div class="body1">
+<p><img src="img/trees/codd.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Relational databases</h1>
+<div class="citation">
+<p>(Codd, 1970)</p>
+</div>
+<p>Many of the existing
+formatted data systems provide users with tree-structured
+files (...).</p>
+<p>Programs developed to work with these
+systems tend to be logically impaired if the trees or
+networks are changed in structure.</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide26"><div class="body1">
+<p><img src="img/trees/normalized.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>From trees to relations</h1>
+<p><strong>Data as collection of datbles</strong></p>
+<p>Records linked by primary and foreign keys</p>
+<p><strong>Implementing the model</strong></p>
+<p><em>"Implementations of systems to support the relational model are not discussed."</em></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide27"><div class="body1">
+<p><img src="img/trees/drums.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Storage systems</h1>
+<p><strong>Core storage</strong><br />
+Electronic memory (1MB)</p>
+<p><strong>Drum storage</strong><br />
+Magnetic cylinder (4MB)</p>
+<p><strong>Disk storage</strong><br />
+Removable, one head (7MB)</p>
+<p><strong>Data cell storage</strong><br />
+Archival storage (400MB)</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists bigger slide28"><div class="body">
+<h1>Data storage algorithms</h1>
+<img src="img/trees/btree.png"/>
+<div>
+<h2>Search trees (Hibbard, 1962)</h2>
+<ul>
+<li>Cites Logic Theory Machine (Newell and Simon)</li>
+<li><em>"...introduces an abstract entity, the binary search tree"</em></li>
+</ul>
+</div>
+<div class="fragment">
+<h2>B-trees (Boeing, 1970)</h2>
+<ul>
+<li>Index for a dynamic random access file</li>
+<li>
+Must be kept on some pseudo random access<br />
+backup store like a disc or a drum
+</li>
+<li><em>Same time as Codd, no reference either way</em></li>
+</ul>
+<!-- TODO: adding knowledge graphs would be nice -->
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide29"><h1>Trees</h1>
+<h2>Hierarchical data representation</h2>
+<ul>
+<li><i class='fa fa-tree'></i> Hierarchical trees as a successful metaphor?</li>
+<li><i class='fa fa-hexagon-nodes'></i> With links, they are actually graphs!</li>
+<li><i class='fa fa-lock'></i> Other aspects like access control</li>
+<li><i class='fa fa-shuffle'></i> Import algorithms for working with trees</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide30"><div class="body">
+<h1>Documents</h1>
+<h2>Tree-structured information</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide31"><div class="body1">
+<p><img src="img/trees/engelbart.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Augmenting Human Intellect</h1>
+<div class="citation">
+<p>(Engelbart, 1962)</p>
+</div>
+<p><em>The Mother of All Demos</em> conference presentation (1969)</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide32"><div class="body">
+<h1>For and against hierarchy</h1>
+<img src="img/trees/nls.png"/>
+<div>
+<h2>Engelbart (1962)</h2>
+<ul>
+<li>All of the process capabilities ... rest upon basic capabilities ... and the entire repertoire represents an inter-knit, hierarchical structure.</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Engelbart, English (1968)</h2>
+<ul>
+<li>User files are organized as hierarchical structures ... composed of arbitrary combinations of text and figures.</li>
+<li><em>Same community as developers of Multics!</em></li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide33"><div class="body1">
+<p><img src="img/trees/nelson.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>For and against hierarchy</h1>
+<p><strong>Ted Nelson (1965)</strong><br />
+Writers do not<br />
+follow outlines!<br />
+Categories change!</p>
+<p><strong>Better direction</strong><br />
+Entries, links<br />
+Zippered lists</p>
+<!--
+Goldfarb, Mosher & Peterson (1970), "An online system for integrated text processing" (ASIS)
+  "present languages deal with the appearance of the text, not with the purpose which motivated it"
+Goldfarb (1996), "The roots of SGML"
+  "my chief motivation was information retrieval, not typesetting"; 1971 Mosher writes first production DTD
+Goldfarb (1981), "A generalized approach to document markup"
+  "GML markup reduces a document to a regular expression in a known grammar"
+  models use "a notation derived from the BNF notation used for formal grammars"
+RFC 1866 (1995), HTML 2.0
+-->
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="largeicons  slide34"><h1>Evolution of the document concept</h1>
+<ul>
+<li>
+<i class='fa fa-print'></i> <strong>Procedural markup</strong> (1960s)<br />
+<i class="placeholder"></i>Commands for the typesetter, describing appearance
+<!--
+RUNOFF (CTSS, 1964 °), IBM SCRIPT (1967-68 °): commands like ".sp 2", ".ce" say what to DO.
+A heading is just "whatever is centred and bold". Macros hide the commands; Tunnicliffe's
+"generic coding" (1967) proposes separating content from format.
+Difference: markup is a program for a device; no structure of its own.
+-->
+</li>
+<li>
+<i class='fa fa-tags'></i> <strong>Generalized Markup Language</strong> (Goldfarb, et al. 1969)<br />
+<i class="placeholder"></i>Tags for purpose motivated by retrieval, not typesetting
+<!--
+Goldfarb, Mosher & Lorie (G-M-L), IBM, for law-office systems. Tags (:h1. :p.) name what text
+IS; formatting is mapped separately (implemented as SCRIPT macros). "My chief motivation was
+information retrieval, not typesetting" (Goldfarb 1996).
+Difference: markup becomes description - but only a vocabulary, no rules of arrangement.
+-->
+</li>
+<li>
+<i class='fa fa-diagram-project'></i> <strong>Document type definitions</strong> (Mosher, 1971)<br />
+<i class="placeholder"></i>Document structure as "models and FSM"
+<!--
+Mosher's "first production quality DTD" (IBM TCAM manuals). A model states which elements may
+follow which: each element's content is a regular language, so documents can be validated.
+Difference: from a tag vocabulary to checkable rules - the document type is a formal object.
+-->
+</li>
+<li>
+<i class='fa fa-code'></i> <strong>A generalized approach to markup</strong> (Goldfarb, 1981)<br />
+<i class="placeholder"></i>Grammar describes hierarchy, a document is a parse tree
+<!--
+Tags express hierarchy "in classical left list order" (Iverson's phrase); models use a
+BNF-derived notation, so omitted end tags can be inferred. Markup "reduces a document to a
+regular expression in a known grammar". Says "hierarchy", never "tree".
+Difference: hierarchy is derived from a grammar - document = sentence, nesting = parse.
+-->
+</li>
+<li>
+<i class='fa fa-sitemap'></i> <strong>SGML (1986) and HTML 2.0</strong> (1995)<br />
+<i class="placeholder"></i>"An HTML document is a tree of elements"
+<!--
+SGML: a meta-language for writing your own DTD. Early HTML (1991/92) is loosely SGML, with flat
+headings and links; HTML 2.0 (RFC 1866) adds a formal DTD and first says "tree". XML (1998)
+drops the required DTD; DOM is "very much like a tree" but need not be one.
+Difference: the tree becomes an explicit data structure, then detaches from the grammar.
+-->
+</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide35"><div class="body1">
+<p><img src="img/trees/www.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>World Wide Web</h1>
+<div class="citation">
+<p>(Berners-Lee, 1990)</p>
+</div>
+<p><strong>The problem with trees</strong></p>
+<p>Many systems are organised hierarchically. A tree has the practical advantage of giving every node a unique name. However, it does not allow the system to model the real world.</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide36"><div class="body1">
+<p><img src="img/trees/yahoo.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Yahoo! (1994+)</h1>
+<p><strong>Trees and links return</strong></p>
+<p><em>Individual pages</em><br />
+Document trees</p>
+<p><em>Web directories</em><br />
+Trees with links</p>
+<p><em>The World Wide Web</em><br />
+Stays a graph</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide37"><div class="body">
+<h1>Trees</h1>
+<h2>Data and computation</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="largeicons  slide38"><h1>Data and computation as trees</h1>
+<ul>
+<li>
+<i class='fa fa-sailboat'></i> <strong>The term often arrives later</strong><br />
+<i class="placeholder"></i>Expressions, data structures, hierarchies
+</li>
+<li>
+<i class='fa fa-tree'></i> <strong>Trees is a common metaphor</strong><br />
+<i class="placeholder"></i>But reality often has back links!
+</li>
+<li>
+<i class='fa fa-project-diagram'></i> <strong>Many argue for graphs instead</strong><br />
+<i class="placeholder"></i>Codd's model, Nelson's problem with trees
+</li>
+<li>
+<i class='fa fa-file'></i> <strong>Stable on theoretical level</strong><br />
+<i class="placeholder"></i>Tree algorithms and formal models
+</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section>
+			</div>
+		</div>
+
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+          TeX: { extensions: ["color.js"] },
+          jax: ["input/TeX","output/HTML-CSS"]
+      });
+    </script>
+
+		<script src="reveal/reveal.js"></script>
+		<link rel="stylesheet" href="reveal/plugin/highlight/style.css">
+		<script src="reveal/plugin/highlight/highlight.js"></script>
+		<script src="reveal/plugin/math/math.js"></script>
+
+    <script>
+        // Configure MathJax BEFORE loading it
+        window.MathJax = {
+            loader: {
+                load: ['[tex]/color']
+            },
+            tex: {
+                packages: {
+                    '[+]': ['color']
+                },
+                inlineMath: [
+                    ['$', '$'],
+                    ['\\(', '\\)']
+                ],
+                displayMath: [
+                    ['$$', '$$'],
+                    ['\\[', '\\]']
+                ]
+            }
+        };
+
+        Reveal.initialize({
+            plugins: [
+                RevealHighlight,
+                RevealMath.MathJax3
+            ],
+            mathjax3: {
+                mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js'
+            },
+            hash: true,
+            pdfSeparateFragments: false,
+            transition: "none",
+            controls: false
+        });
+
+			websocket = new WebSocket("ws://" + window.location.host + "/websocket");
+			websocket.onmessage = function (evt) {
+				window.setTimeout(function(){ window.location.reload(); }, 1000);
+			};
+		</script>
+
+	</body>
+</html>
