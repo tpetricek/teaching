@@ -490,10 +490,6 @@ Testing is done to uncover new bugs
 **Managerial view**  
 Acceptance testing to verify functionality
 
-testing - engineering - build tools
-matehmatical debate
--> managerial
-
 ****************************************************************************************************
 - template: largeicons
 

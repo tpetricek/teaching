@@ -23,8 +23,8 @@ For my industry and research talks see [my Talks repository](http://github.com/t
   See slides for [Introduction](https://tpetricek.github.io/teaching/2026/functions-trees/intro.html),
   [Functions on early computers](https://tpetricek.github.io/teaching/2026/functions-trees/machines.html),
   [Functions and functional programming](https://tpetricek.github.io/teaching/2026/functions-trees/functional.html),
-  [Monads](https://tpetricek.github.io/teaching/2026/functions-trees/monads.html);
-  and more coming soon.
+  [Monads](https://tpetricek.github.io/teaching/2026/functions-trees/monads.html), and
+  [Trees](https://tpetricek.github.io/teaching/2026/functions-trees/trees.html).
 
 ## Past courses at Matfyz
 
