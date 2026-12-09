@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Cultures of Programming - Part 12 - Origins of object-oriented programming</title>
+		<link rel="stylesheet" href="reveal/reveal.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<link rel="stylesheet" href="img/fonts/futura.css">
+		<style type="text/css">
+			.reveal .slide-background { background:#F1DEC2; }
+		</style>
+		<style type="text/css">
+			@import url('https://fonts.googleapis.com/css2?family=Felipa&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+			/*
+			dark blue #153374
+			light blue #2C68AC
+			beige #F1DEC2
+			*/
+			.reveal .slides {
+				text-align:left;
+				color:#153374;
+			}
+			section {
+				height:620px; /* 700-60 */
+				width:900px !important; /* 960-60 */
+				padding:40px 30px 40px 30px;
+			}
+			.overview section {
+				width:960px !important;
+			}
+			h1 {
+				font:400 46pt 'Futura Std', serif;
+				padding:0px;
+				margin:0px;
+				color:#153374;
+				line-height:1.15em;
+			}
+			h2 {
+				font:300 40pt 'Futura Std', serif;
+				line-height:1.2em;
+				padding:0px;
+				margin:0px 0px 50px 0px;
+			}
+			p, li {
+				font:300 32pt 'Futura Std', sans-serif;
+				margin:0px;
+				padding:0px;
+			}
+			h3 {
+				font:600 30pt 'Futura Std', sans-serif;
+				color:yellow;
+				margin:0px;
+				padding:0px;
+			}
+			strong {
+				font-weight:500;
+			}
+			a {
+				text-decoration:none;
+				color:#2C68AC;
+			}
+			a:hover, a:active {
+				color:#2C68AC;
+			}
+
+			blockquote p {
+				font-style:italic;
+			}
+
+			p code, li code {
+				font:400 22pt 'Roboto Mono', monospace;
+			}
+			pre {
+				background:#2C68AC;
+				border-radius:20px;
+			}
+			pre code {
+				font:400 17pt 'Roboto Mono', monospace;
+			}
+			pre code.hljs {
+				color:white;
+				background:transparent;
+			}
+			.smallcode pre code {
+				font-size:12pt;
+			}
+
+			pre {
+				margin:25px 0px 25px 50px;
+			}
+
+			.hljs-comment { color:yellow !important; }
+
+			i { width:56px; text-align:left; }
+
+			.math { font-size:20pt; }
+
+			.lists p, .lists li { font-size:26pt; color:#2C68AC; }
+			.lists ul { margin:10px 0px 40px 40px; padding:0px; }
+			.lists p { margin:10px 0px 40px 0px; }
+			.lists h1 { margin-bottom:40px; }
+			.lists h2 { margin:0px; padding:0px; font:300 30pt 'Roboto', sans-serif; }
+			.lists .decor { margin-top:20px; float:right; max-width:350px; max-height:400px; border:3px solid black; }
+			.lists .decor pre { margin:15px; padding:0px; }
+			.reveal .lists .body img { border:3px solid black; margin-top:20px; float:right; max-width:280px; max-height:350px; }
+			.reveal .lists.bigger .body img { max-width:340px; max-height:350px; }
+      .reveal .lists.bigger2x .body img { max-width:400px; max-height:400px; }
+			.reveal .lists.smaller .body img { max-width:200px; max-height:200px; }
+			.reveal .lists.noborder .body img { border-style:none; }
+			.lists.condensed p, .lists.condensed li { font-size:24pt }
+			.lists.condensed p { margin:5px 0px 20px 0px; }
+			.lists.condensed h2 { font-size:28pt; }
+			.lists.condensed h1 { margin-bottom: 20px; }
+
+			.content h1 { margin-bottom:40px; }
+			.content h2 { margin-top:-40px; }
+			.content h3 { font-size:32pt; margin-bottom:20px; margin-top:40px; }
+			.content p { margin-bottom:20px; color:#2C68AC; }
+			.content p strong { color:#153374; }
+      .content p em { font-weight:400; font-style:normal; }
+			.content.two-column p { margin-bottom:5px; }
+			.content p, .content li { font-size:26pt; }
+			.content.condensed h1 { margin-bottom:10px; }
+			.content.condensed p, .content.condensed li { font-size:22pt; }
+			.content.two-column .body div { width:450px; float:left; }
+			.content.three-column .body div { width:280px; margin-left:10px; margin-right:10px; float:left; }
+			.content.three-column img { max-width:240px; text-align:center; }
+			.content.three-column.smaller img { max-width:140px; text-align:center; margin-left:40px; }
+			.content img { max-width:100%; max-height:450px; border:3px solid black; }
+			.content.two-column img { max-width:70%; margin-top:20px; margin-left:0px; }
+			.content.noborder img { border-style:none; }
+			.content.three-column h3, .content.two-column h3 { margin-bottom:5px; margin-top:0px; }
+
+			.largeicons p, .largeicons li { font-size:28pt; }
+			.largeicons h2, .icons h2 { margin-bottom:0px; margin-top:10px; font-size:34pt; }
+			.largeicons li, .icons li { list-style-type:none; padding:0px; margin:15px 0px 15px 0px; color:#2C68AC; }
+			.largeicons ul, .icons ul { margin:50px 0px 0px 0px;padding:0px; }
+			.largeicons i.placeholder, .icons i.placeholder { width:65px; display:inline-block; }
+
+			.title h1 { margin-bottom:40px; font-size:40pt; font-weight:400 }
+			.title h2 { margin-top:-20px; font-size:34pt; font-weight:200; color:#2C68AC; }
+			.title li { font-size:30pt; margin-bottom:20px; }
+			.title .body { position:absolute; bottom:0px; width:900px; }
+			.title .body p { margin:0px 0px 20px 0px; padding:0px; font-size:26pt; }
+			.title i { font-size:80%; width:32px; margin:0px 0px 0px 4px; }
+      .title.blue h1, .title.blue h2, .title.blue p { color:#F1DEC2; }
+      .title.blue a { color:#F1DEC2; text-decoration:underline; }
+
+			.image .body1 { width:520px;margin-right:30px;height:620px;float:left;text-align:center; }
+			.image .body1 img { max-width:500px;max-height:500px; border:5px solid black; }
+			.image h1 { font-size:32pt; margin-bottom:30px; }
+			.image p { margin-top:20px; font-size:26pt; color:#2C68AC; }
+			.image .citation p { margin-top:-25px; margin-bottom:30px; }
+			.image.smaller .body1 { width:460px; }
+			.image.smaller .body1 img { max-width:440px; }
+      .image.smaller2x .body1 { width:400px; }
+			.image.smaller2x .body1 img { max-width:400px; }
+			.image.larger .body1 { width:570px; }
+			.image.larger .body1 img { max-width:550px; }
+			.image.noborder img { border-style:none; }
+			.image li { margin:0px; font-size:26pt; }
+			.image ul { position:relative; left:35px; }
+
+			.code .body1 { width:520px;margin-right:30px;height:620px;float:left;}
+			.code h1 { font-size:32pt; margin-bottom:30px; }
+			.code h2 { font-size:32pt; margin-top:-30px; color:yellow; font-weight:400; }
+			.code p { margin-top:20px; font-size:26pt; color:#2C68AC; }
+			.code p strong { color:#153374; }
+			.code .citation p { margin-top:-25px; margin-bottom:30px; }
+			.code.smaller .body1 { width:460px; }
+			.code.larger .body1 { width:580px; }
+			.code pre { margin-left:0px; padding:20px; }
+
+			section.subtitle { height:auto; }
+			section.subtitle .body { padding:215px 0px 215px 0px; }
+			section.subtitle h1 { font-size:55pt; font-family:Felipa; margin-bottom:12px; }
+			section.subtitle h2 { font-size:35pt; font-family:Felipa; }
+
+			.mfflogo { position:absolute; right:30px; bottom:0px; width:140px; border-style:none !important; }
+			.nologo .mfflogo { display:none; }
+			@media print { .mfflogo { right:0px; bottom:0px; width:100px; } }
+		</style>
+	</head>
+	<body>
+
+		<div class="reveal">
+			<div class="slides">
+				<section><section class="title blue slide1"data-background="img/part12/nygaarddahl-blue.jpg" ><h1>Origins of object-oriented programming</h1>
+<h2>Cultures of Programming &mdash; Part <em>12</em></h2>
+<div class="body">
+<p><strong>Tomas Petricek</strong>, Charles University, Prague</p>
+<p><em><i class="fa fa-envelope"></i></em> <a href="mailto:tomas@tomasp.net">tomas@tomasp.net</a><br />
+<em><i class="fa fa-globe"></i></em> <a href="https://tomasp.net">https:/<span style="margin:0px 0px 0px -12px">/</span>tomasp.net</a><br />
+<em><i class="fa-brands fa-bluesky"></i></em> <a href="https://bsky.app/profile/tomasp.net">@tomasp.net</a></p>
+</div>
+<style>.slide1 h2 em { font-style:normal; letter-spacing:-8px; } .slide1  h1 { letter-spacing:-1px;}</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide2"><div class="body">
+<h1>Simula</h1>
+<h2>Origins of objects</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide3"><h1>Programming Languages (Sammet, 1969)</h1>
+<div class="body">
+<div>
+<p><img src="img/part12/sammet.jpg" alt="" /></p>
+<p><strong>IX Specialized Languages</strong></p>
+</div>
+<div class="fragment">
+<ol>
+<li><strong>Scope of Chapter</strong></li>
+<li>
+<strong>Languages for Special Application Areas</strong>
+(Machine tool control, Civil engineering, Logical design, Digital simulation of block diagrams, Compiler)
+</li>
+<li>
+<strong>Specialized Languages across Application Areas</strong> -
+Discrete simulation (DYNAMO, GPSS, SIMSCRIPT, OPS,<br>
+SOL, MILITRAN, <span style="color:#153374;font-weight:400;">SIMULA</span>, SIMSCRIPT)
+</li>
+</ol>
+</div>
+</div>
+<style>.slide3 h1 { font-size:38pt; letter-spacing:-1px; } .slide3 
+img { float:right; margin:0px 0px 0px 20px; max-height:380px; } .slide3 
+li { color:#2C68AC; margin-bottom:10px;}</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide4"><div class="body1">
+<p><img src="img/part12/reactor.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Kristen Nygaard</h1>
+<p>Nuclear reactor compu&shy;tations, Monte Carlo, opetations research</p>
+<h1>Ole-John Dahl</h1>
+<p>"Expert programmer" working on an Algol-like programming language</p>
+</div>
+</div>
+</div>
+<style>.slide4 h1 { font-size:28pt; margin-top:20px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide5"><h1>Simula</h1>
+<h2>Origins of the language</h2>
+<ul>
+<li><i class='fa fa-clock'></i> First ideas in 1960, started in 1963</li>
+<li><i class='fa fa-computer'></i> Support from Univac in 1962</li>
+<li><i class='fa fa-earth-europe'></i> Algol favored by Dahl and Europe</li>
+<li><i class='fa fa-puzzle-piece'></i> "Elegant and powerful" concepts of Algol</li>
+<li><i class='fa fa-shoe-prints'></i> From SIMULA "I" (1961-65) to SIMULA 67</li>
+</ul>
+<style>.slide5 li { margin-bottom:5px !important; margin-top:5px !important; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="code simulademo slide6"><div class="body1">
+<pre><code class="language-text">system Airport Departure :=
+  arrivals, counter,
+  fee collector, control, lobby;
+
+customer passenger (fee paid) [500];
+  Boolean fee paid;
+
+station counter;
+  begin accept (passenger)
+    select: (first)
+    iff none: (exit);
+  hold (normal (2, 0.2));
+  route (passenger) to:
+    (if fee paid then control
+     else fee collector)
+end;
+</code></pre>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>SIMULA before "I"</h1>
+<script>
+window.onload = function() {
+document.querySelectorAll(".simulademo pre code").forEach(el => {
+  const esc = el.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const esc2 = esc.replace(/\b(class|ref|virtual|procedure|activate|delay|go to|system|customer|Boolean|station|begin|end|if|then|else)\b/g, "<strong>$1</strong>");
+  el.innerHTML = esc2.replace("iff", "if");
+});
+}
+</script>
+<p><strong>Discrete event simulation</strong></p>
+<p>Network of stations managing customers</p>
+<p>Primitives like <code>hold</code> control event timing</p>
+</div>
+</div>
+</div>
+<style>.slide6 pre code { font-weight:200; } .slide6  { font-weight:900; } .slide6  p strong { letter-spacing:-0.5px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide7"><div class="body">
+<h1>SIMULA I (1965)</h1>
+<img src="img/part12/nygaard-dahl.jpg"/>
+<div>
+<h2>More general model</h2>
+<ul>
+<li><strong>Activity</strong> "is a class of processes described by the same declaration"</li>
+<li><strong>Process</strong> "is one dynamic instance of activity declaration"</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Remote accessing problem</h2>
+<ul>
+<li>Safe access to remote process state</li>
+<li>
+<code>inspect &lt;proc&gt; when &lt;passanger&gt; do ...</code><br />
+<code>when &lt;staff&gt; do ... otherwise ...</code>
+</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x nologo slide8"><div class="body1">
+<p><img src="img/part12/simula67.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Towards objects</h1>
+<p><strong>Activities outlive the call</strong></p>
+<ul>
+<li>Call creates an instance</li>
+<li>Replace stack-based block allocation with dynamic</li>
+</ul>
+<p><strong>Record handling</strong></p>
+<ul>
+<li>Access using the <code>.</code> operator</li>
+<li>Inspired by Hoare</li>
+</ul>
+<p><strong>Prefixing and virtual quantities</strong></p>
+</div>
+</div>
+</div>
+<style>.slide8 .body1 img { max-width:360px !important; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="code simulademo slide9"><div class="body1">
+<pre><code class="language-text">Process class machine
+    (inq. outq. own crane);
+  ref(head)inq. outq;
+  ref(crane)own crane;
+  virtual: procedure service:
+  begin
+  ref (order) served; real setup time;
+  procedure service;
+      hold (setup time +
+        served.processing time);
+work:
+  if inq. empty then passivate
+  else begin served: - inq. first;
+  served. out; service;
+  served. into(outq);
+  activate own crane
+    delay message time end;
+  go to work
+  end machine;
+</code></pre>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>SIMULA 67</h1>
+<p>Concepts renamed!</p>
+<p>Activities <span class="math">\(\rightarrow\)</span> <strong>classes</strong><br />
+Processes <span class="math">\(\rightarrow\)</span> <strong>objects</strong></p>
+<p><strong>Prefixing "builds pro&shy;perties into the new<br />
+class declaration"</strong></p>
+<p>Prefixing and virtual methods "last minute extensions"</p>
+</div>
+</div>
+</div>
+<style>.slide9 pre code { font-size:16pt; font-weight:200; } .slide9  p strong { letter-spacing:-0.5px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide10"><h1>Simula</h1>
+<h2>Inventing objects and classes</h2>
+<ul>
+<li><i class='fa fa-circle-radiation'></i> Rooted in mathematical simulation problems</li>
+<li><i class='fa fa-file-lines'></i> Links to Algol and mathematical culture</li>
+<li><i class='fa fa-arrow-up'></i> Concepts evolve from concrete to abstract</li>
+<li><i class='fa fa-layer-group'></i> Stack frame becomes stand-alone object</li>
+<li><i class='fa fa-shapes'></i> Procedure becomes a class</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide11"><div class="body">
+<h1>Smalltalk</h1>
+<h2>Rethinking objects</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide12"><div class="body1">
+<p><img src="img/part12/bisociation.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Origin story<br> <em>As told by Kay</em></h1>
+<p><strong>The Act of Creation</strong> (Arthur Koestler, 1964)
+Theory of creativity</p>
+<p>Tension when two ways of thinking intersect</p>
+</div>
+<div class="fragment">
+<p><strong>Simula rooted in Algol</strong><br />
+vs. <strong>Kay's grand visions</strong></p>
+</div>
+</div>
+</div>
+<style>.slide12 h1 em { font-style:normal; font-weight:200; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="lists bigger2x slide13"><div class="body">
+<h1>Flex language and system</h1>
+<img src="img/part12/flex.png"/>
+<div>
+<h2>Personal computer (MSc)</h2>
+<ul>
+<li>Inspired by LINC project</li>
+<li>"Simple yet powerful" notation inspired by Algol tradition</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>ARPA influence (PhD)</h2>
+<ul>
+<li>Tablet-based GRAIL system</li>
+<li>Objects in philosophy</li>
+<li>User interaction and<br> graphical interfaces</li>
+</ul>
+</div>
+</div>
+<style>.slide13 img { margin-top:-20px !important; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide14"><div class="body1">
+<p><img src="img/part12/babel.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Mathematical influences</h1>
+<p><strong>The idea of one universal language has failed</strong></p>
+<p>Extensible languages with fixed core and extension facilities?</p>
+</div>
+<div class="fragment">
+<p><strong>Shaped thinking about Flex</strong></p>
+<p>Object as a syntax-directed interpreter of messages</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists nologo slide15"><div class="body">
+<h1>Personal Computer for Children of All Ages</h1>
+<img src="img/part12/dynabook.png"/>
+<div>
+<h2>Dynabook project at PARC</h2>
+<ul>
+<li>Personal computer vision</li>
+<li>Manage all personal information needs</li>
+<li>Accommodate diverse ideas</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Air Force reports (1965)</h2>
+<p>[We] will be able to build a machine the size of a cigarette package.
+The individual may .. use communication satellites ..
+graphical communications, allowing widely separated Air Force elements
+to discuss plans, documents, maps, etc.</p>
+</div>
+</div>
+<style>.slide15 h1 { font-size:38pt; letter-spacing:-1px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide16"><div class="body1">
+<p><img src="img/part12/smalltalk72.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Smalltalk 72</h1>
+<p><strong>Extensible language</strong></p>
+<p>Object as a message parser<br />
+Problem with conditionals<br />
+<code>if (&gt; a 10) (setq a 0)</code></p>
+</div>
+<div class="fragment">
+<p><strong>Glimpse of the future</strong></p>
+<ul>
+<li>Objects and classes</li>
+<li>Interactive environment</li>
+</ul>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content noborder nologo slide17"><h1>Smalltalk 72 principles (1976)</h1>
+<div class="body">
+<div>
+<p><img src="img/part12/principles.png" alt="" /></p>
+<p>Every entity in Smalltalk’s world is called an object. Objects can remember
+things and communicate with each other by sending and receiving messages.</p>
+</div>
+<div class="fragment">
+<p>Every object belongs to a class (which is also an object).
+The class handles all
+communication (...) for every
+object which belongs to it.</p>
+</div>
+</div>
+<style>.slide17 img { float:right; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide18"><div class="body">
+<h1>Smalltalk 74</h1>
+<img src="img/part12/ooze.png"/>
+<div>
+<h2>Things not quite right</h2>
+<ul>
+<li>Smalltalk 72 does not support inheritance (prefixing)</li>
+<li>
+Classes and activation <br />
+records not real objects
+</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Revisions in Smalltalk 74</h2>
+<ul>
+<li>Simpler model, but harder to implement</li>
+<li>
+Object Oriented Zoned Environment<br />
+virtual memory (OOZE)
+</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide19"><div class="body1">
+<p><img src="img/part12/smalltalk76.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Smalltalk 76</h1>
+<p>Implemented in Smalltalk 74<br />
+Inheritance and subclasses<br />
+Modern Smalltalk syntax</p>
+</div>
+<div class="fragment">
+<p><strong>Led by Dan Ingalls</strong></p>
+<p>Compiled for "true commercial speed"</p>
+<p>Kay "not completely thrilled"</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide20"><div class="body">
+<h1>Cultures</h1>
+<h2>Early cultures of Smalltalk</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide21"><div class="body1">
+<p><img src="img/part12/pdm.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Personal Dynamic Media</h1>
+<div class="citation">
+<p>(Kay and Goldberg, 1977)</p>
+</div>
+<p><strong>Humanistic culture</strong></p>
+<p>Focus on children<br />
+and education</p>
+<p><strong>Media theory</strong></p>
+<p>Framed as an adap-<br />
+table meta-medium</p>
+</div>
+</div>
+</div>
+<style>.slide21 h1 { letter-spacing:-1px; font-size:30pt; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide22"><div class="body1">
+<p><img src="img/part12/turtle.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Smalltalk 72</h1>
+<p><strong>Humanistic culture</strong></p>
+<ul>
+<li>Inspired by LOGO</li>
+<li>Turtle graphics</li>
+<li>"Accessible" notation</li>
+</ul>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide23"><h1>Smalltalk SYSDEFS (circa 1975)</h1>
+<div class="body">
+<div>
+<pre><code class="language-text">HEREWITH A SOMEWHAT WHIMSICAL ANNOTATED VERSION OF
+SYSDEFS. ANNOTATIONS ARE IN ITALICS. WHILE IT IS
+HOPED THAT THIS WILL PROVIDE SOME ELUCIDATION OF
+THE CODE ESCAPES, OBSCURITIES WILL NO DOUBT PERSIST.
+THE ANNOTATIONS ARE INTENDED TO BE BUT DIMLY LIGHTED
+MARKERS ON THE ROAD TO TRUE ILLUMINATION.
+</code></pre>
+<p><strong>Bootstrap file to setup the system</strong><br />
+Written in Smalltalk language itself<br />
+Hacker writing style akin to HACKMEM</p>
+</div>
+</div>
+<style>.slide23 pre { padding:20px; margin:40px 80px 40px 0px;}</style><img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide24"><div class="body">
+<h1>Three cultures of Smalltalk</h1>
+<img src="img/part12/byte.jpg"/>
+<div>
+<h2>Humanistic (early 70s)</h2>
+<p>"Computer for Children of All Ages"<br />
+Learning and educational focus</p>
+</div>
+<div class="fragment">
+<h2>Hacker (late 70s)</h2>
+<p>Experimentation tool at Xerox PARC</p>
+</div>
+<div class="fragment">
+<h2>Engineering (80s-90s)</h2>
+<p>From Tektronix to IBM Visual Age<br />
+Test-driven development, design patterns</p>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="largeicons  slide25"><h1>Origins of object-oriented programming</h1>
+<ul>
+<li>
+<i class='fa fa-chart-line'></i> <strong>Mathematical culture and applications</strong><br />
+<i class="placeholder"></i>Simulation domain and direct Algol links
+</li>
+<li>
+<i class='fa fa-handshake-angle'></i> <strong>Idea of objects allows collaboration</strong><br />
+<i class="placeholder"></i>Interpreted differently by different cultures
+</li>
+<li>
+<i class='fa fa-gauge-high'></i> <strong>Struggles about central values</strong><br />
+<i class="placeholder"></i>Correctness vs. usability vs. efficiency
+</li>
+</ul>
+<style>.slide25 h1 { letter-spacing:-1px; font-size:41pt; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide26"><div class="body">
+<h1>Cultures of Programming</h1>
+<h2><a href="/"><i class="fa fa-house"></i> Home</a> &nbsp;&nbsp;  <a href="13-enterprise.html"><i class="fa fa-arrow-right"></i>Continue to Part 13</a></h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section>
+			</div>
+		</div>
+
+		<script src="reveal/reveal.js"></script>
+		<link rel="stylesheet" href="reveal/plugin/highlight/style.css">
+		<script src="reveal/plugin/highlight/highlight.js"></script>
+		<script src="reveal/plugin/math/math.js"></script>
+		<script language="javascript" type="text/javascript">
+			Reveal.initialize({
+				plugins: [ RevealHighlight, RevealMath.KaTeX ],
+				hash:true,
+				pdfSeparateFragments: false,
+				transition:"none",
+				controls:false
+			});
+			websocket = new WebSocket("ws://" + window.location.host + "/websocket");
+			websocket.onmessage = function (evt) {
+				window.setTimeout(function(){ window.location.reload(); }, 1000);
+			};
+		</script>
+
+	</body>
+</html>

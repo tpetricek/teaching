@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Cultures of Programming - Part 13 - The enterprise age of object-orientation</title>
+		<link rel="stylesheet" href="reveal/reveal.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<link rel="stylesheet" href="img/fonts/futura.css">
+		<style type="text/css">
+			.reveal .slide-background { background:#F1DEC2; }
+		</style>
+		<style type="text/css">
+			@import url('https://fonts.googleapis.com/css2?family=Felipa&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+			/*
+			dark blue #153374
+			light blue #2C68AC
+			beige #F1DEC2
+			*/
+			.reveal .slides {
+				text-align:left;
+				color:#153374;
+			}
+			section {
+				height:620px; /* 700-60 */
+				width:900px !important; /* 960-60 */
+				padding:40px 30px 40px 30px;
+			}
+			.overview section {
+				width:960px !important;
+			}
+			h1 {
+				font:400 46pt 'Futura Std', serif;
+				padding:0px;
+				margin:0px;
+				color:#153374;
+				line-height:1.15em;
+			}
+			h2 {
+				font:300 40pt 'Futura Std', serif;
+				line-height:1.2em;
+				padding:0px;
+				margin:0px 0px 50px 0px;
+			}
+			p, li {
+				font:300 32pt 'Futura Std', sans-serif;
+				margin:0px;
+				padding:0px;
+			}
+			h3 {
+				font:600 30pt 'Futura Std', sans-serif;
+				color:yellow;
+				margin:0px;
+				padding:0px;
+			}
+			strong {
+				font-weight:500;
+			}
+			a {
+				text-decoration:none;
+				color:#2C68AC;
+			}
+			a:hover, a:active {
+				color:#2C68AC;
+			}
+
+			blockquote p {
+				font-style:italic;
+			}
+
+			p code, li code {
+				font:400 22pt 'Roboto Mono', monospace;
+			}
+			pre {
+				background:#2C68AC;
+				border-radius:20px;
+			}
+			pre code {
+				font:400 17pt 'Roboto Mono', monospace;
+			}
+			pre code.hljs {
+				color:white;
+				background:transparent;
+			}
+			.smallcode pre code {
+				font-size:12pt;
+			}
+
+			pre {
+				margin:25px 0px 25px 50px;
+			}
+
+			.hljs-comment { color:yellow !important; }
+
+			i { width:56px; text-align:left; }
+
+			.math { font-size:20pt; }
+
+			.lists p, .lists li { font-size:26pt; color:#2C68AC; }
+			.lists ul { margin:10px 0px 40px 40px; padding:0px; }
+			.lists p { margin:10px 0px 40px 0px; }
+			.lists h1 { margin-bottom:40px; }
+			.lists h2 { margin:0px; padding:0px; font:300 30pt 'Roboto', sans-serif; }
+			.lists .decor { margin-top:20px; float:right; max-width:350px; max-height:400px; border:3px solid black; }
+			.lists .decor pre { margin:15px; padding:0px; }
+			.reveal .lists .body img { border:3px solid black; margin-top:20px; float:right; max-width:280px; max-height:350px; }
+			.reveal .lists.bigger .body img { max-width:340px; max-height:350px; }
+      .reveal .lists.bigger2x .body img { max-width:400px; max-height:400px; }
+			.reveal .lists.smaller .body img { max-width:200px; max-height:200px; }
+			.reveal .lists.noborder .body img { border-style:none; }
+			.lists.condensed p, .lists.condensed li { font-size:24pt }
+			.lists.condensed p { margin:5px 0px 20px 0px; }
+			.lists.condensed h2 { font-size:28pt; }
+			.lists.condensed h1 { margin-bottom: 20px; }
+
+			.content h1 { margin-bottom:40px; }
+			.content h2 { margin-top:-40px; }
+			.content h3 { font-size:32pt; margin-bottom:20px; margin-top:40px; }
+			.content p { margin-bottom:20px; color:#2C68AC; }
+			.content p strong { color:#153374; }
+      .content p em { font-weight:400; font-style:normal; }
+			.content.two-column p { margin-bottom:5px; }
+			.content p, .content li { font-size:26pt; }
+			.content.condensed h1 { margin-bottom:10px; }
+			.content.condensed p, .content.condensed li { font-size:22pt; }
+			.content.two-column .body div { width:450px; float:left; }
+			.content.three-column .body div { width:280px; margin-left:10px; margin-right:10px; float:left; }
+			.content.three-column img { max-width:240px; text-align:center; }
+			.content.three-column.smaller img { max-width:140px; text-align:center; margin-left:40px; }
+			.content img { max-width:100%; max-height:450px; border:3px solid black; }
+			.content.two-column img { max-width:70%; margin-top:20px; margin-left:0px; }
+			.content.noborder img { border-style:none; }
+			.content.three-column h3, .content.two-column h3 { margin-bottom:5px; margin-top:0px; }
+
+			.largeicons p, .largeicons li { font-size:28pt; }
+			.largeicons h2, .icons h2 { margin-bottom:0px; margin-top:10px; font-size:34pt; }
+			.largeicons li, .icons li { list-style-type:none; padding:0px; margin:15px 0px 15px 0px; color:#2C68AC; }
+			.largeicons ul, .icons ul { margin:50px 0px 0px 0px;padding:0px; }
+			.largeicons i.placeholder, .icons i.placeholder { width:65px; display:inline-block; }
+
+			.title h1 { margin-bottom:40px; font-size:40pt; font-weight:400 }
+			.title h2 { margin-top:-20px; font-size:34pt; font-weight:200; color:#2C68AC; }
+			.title li { font-size:30pt; margin-bottom:20px; }
+			.title .body { position:absolute; bottom:0px; width:900px; }
+			.title .body p { margin:0px 0px 20px 0px; padding:0px; font-size:26pt; }
+			.title i { font-size:80%; width:32px; margin:0px 0px 0px 4px; }
+      .title.blue h1, .title.blue h2, .title.blue p { color:#F1DEC2; }
+      .title.blue a { color:#F1DEC2; text-decoration:underline; }
+
+			.image .body1 { width:520px;margin-right:30px;height:620px;float:left;text-align:center; }
+			.image .body1 img { max-width:500px;max-height:500px; border:5px solid black; }
+			.image h1 { font-size:32pt; margin-bottom:30px; }
+			.image p { margin-top:20px; font-size:26pt; color:#2C68AC; }
+			.image .citation p { margin-top:-25px; margin-bottom:30px; }
+			.image.smaller .body1 { width:460px; }
+			.image.smaller .body1 img { max-width:440px; }
+      .image.smaller2x .body1 { width:400px; }
+			.image.smaller2x .body1 img { max-width:400px; }
+			.image.larger .body1 { width:570px; }
+			.image.larger .body1 img { max-width:550px; }
+			.image.noborder img { border-style:none; }
+			.image li { margin:0px; font-size:26pt; }
+			.image ul { position:relative; left:35px; }
+
+			.code .body1 { width:520px;margin-right:30px;height:620px;float:left;}
+			.code h1 { font-size:32pt; margin-bottom:30px; }
+			.code h2 { font-size:32pt; margin-top:-30px; color:yellow; font-weight:400; }
+			.code p { margin-top:20px; font-size:26pt; color:#2C68AC; }
+			.code p strong { color:#153374; }
+			.code .citation p { margin-top:-25px; margin-bottom:30px; }
+			.code.smaller .body1 { width:460px; }
+			.code.larger .body1 { width:580px; }
+			.code pre { margin-left:0px; padding:20px; }
+
+			section.subtitle { height:auto; }
+			section.subtitle .body { padding:215px 0px 215px 0px; }
+			section.subtitle h1 { font-size:55pt; font-family:Felipa; margin-bottom:12px; }
+			section.subtitle h2 { font-size:35pt; font-family:Felipa; }
+
+			.mfflogo { position:absolute; right:30px; bottom:0px; width:140px; border-style:none !important; }
+			.nologo .mfflogo { display:none; }
+			@media print { .mfflogo { right:0px; bottom:0px; width:100px; } }
+		</style>
+	</head>
+	<body>
+
+		<div class="reveal">
+			<div class="slides">
+				<section><section class="title blue slide1"data-background="img/part13/tektronix-blue.jpg" ><h1>The enterprise age of object-orientation</h1>
+<h2>Cultures of Programming &mdash; Part <em>13</em></h2>
+<div class="body">
+<p><strong>Tomas Petricek</strong>, Charles University, Prague</p>
+<p><em><i class="fa fa-envelope"></i></em> <a href="mailto:tomas@tomasp.net">tomas@tomasp.net</a><br />
+<em><i class="fa fa-globe"></i></em> <a href="https://tomasp.net">https:/<span style="margin:0px 0px 0px -12px">/</span>tomasp.net</a><br />
+<em><i class="fa-brands fa-bluesky"></i></em> <a href="https://bsky.app/profile/tomasp.net">@tomasp.net</a></p>
+</div>
+<style>.slide1 h2 em { font-style:normal; letter-spacing:-8px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide2"><h1>The Computer Revolution has not Happened Yet</h1>
+<h2>Alan Kay, OOPSLA 1997</h2>
+<div class="body">
+<div>
+<p><img src="img/part13/kay.jpg" alt="" /></p>
+</div>
+<div class="fragment">
+<p>I've been shown some very strange-looking pieces of code over the years by various people, that they have said is OOP code, and actually, I made up the term object-oriented, and I can tell you I did not have C++ in mind.</p>
+<p><em>[Laughter and applause]</em></p>
+</div>
+</div>
+<style>.slide2 h1 { font-size:34pt; letter-spacing:-1px; } .slide2  h2 { font-size:30pt; margin-top:-30px; } .slide2 
+img { float:right; max-width:400px; margin:-40px 0px 60px 20px; } .slide2  p { letter-spacing:-0.5px;}</style><img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide3"><h1>Alan Kay</h1>
+<h2>The Computer Revolution has not Happened Yet</h2>
+<ul>
+<li><i class='fa fa-mug-hot'></i> C++ and emerging Java reshaped the concept</li>
+<li><i class='fa fa-floppy-disk'></i> "Many of the same feelings about Smalltalk"</li>
+<li><i class='fa fa-globe'></i> How to build complex systems that evolve</li>
+<li><i class='fa fa-dna'></i> Biological systems and ARPANET</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide4"><div class="body">
+<h1>Object-orientation</h1>
+<h2>Establishing the concept</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide5"><div class="body1">
+<p><img src="img/part13/businessweek.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>What is object oriented programming?</h1>
+<div class="citation">
+<p>(Rentsch, 1982)</p>
+</div>
+<p>"Everyone will be in favour of it. Every
+manufacturer will promote his products as supporting it. Every manager will pay lip service to it.
+Every programmer will practice it (differently). And no one will know just what it is."</p>
+</div>
+</div>
+</div>
+<style>.slide5 p { line-height:1.25em; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide6"><div class="body1">
+<p><img src="img/part13/ecoop88.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Three schools of OO</h1>
+<p><strong>Scandinavian school</strong><br />
+Theoretical footing by making analogies with physics</p>
+<p><strong>American school</strong><br />
+Pragmatic - does it work and how to make it better?</p>
+<p><strong>British school</strong><br />
+Struggles to treat programs as mathematical entities</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide7"><div class="body">
+<h1>Objects and abstract data types</h1>
+<img src="img/part13/liskov.jpg"/>
+<div>
+<h2>Two SIMULA follow-ups (Kay)</h2>
+<ul>
+<li><strong>Abstract data types</strong> &mdash; better old thing</li>
+<li><strong>Messaging</strong> &mdash; new thing</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Abstract data types in Clu</h2>
+<ul>
+<li>"Defines a class of abstract objects"</li>
+<li>Entities defined by their operations</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Establishing terminology</h2>
+<ul>
+<li>Simula, Clu, Alphard, Lisp (late 1970s)</li>
+<li>Ada claims "object-orientation" without inheritance</li>
+</ul>
+</div>
+</div>
+<style>.slide7 ul { margin-bottom:25px; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide8"><div class="body">
+<h1>Object-orientation</h1>
+<h2>Engineering perspectives</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide9"><h1>Ada and object-orientation</h1>
+<div class="body">
+<div>
+<p><img src="img/part13/ada.gif" alt="" /></p>
+<p>During the eighties the use of the “object-oriented” buzzword changed; one
+now implies “object-oriented programming” features such as “inheritance,”
+which are even dangerous in high-integrity systems.</p>
+<br>
+<p><strong>Rooted in engineering culture</strong><br />
+Flexibility needs to be controlled<br />
+Ada loses to C++ and others in 1990s</p>
+</div>
+</div>
+<style>.slide9 img { float:right; max-width:270px; margin-left:30px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide10"><div class="body1">
+<p><img src="img/part13/eiffel.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Eiffel (Meyer, 1986)</h1>
+<p><strong>Assertions to build "industrial grade" software components</strong></p>
+<pre><code class="language-text">put(v:like first; i:INTEGER) is
+  require
+    idx_large_enough : i &gt;= 1;
+    idx_small_enough : i &lt;= count;
+  deferred
+  ensure
+    not empty
+end
+</code></pre>
+</div>
+</div>
+</div>
+<style>.slide10 pre code { color:#2C68AC; } .slide10  pre { background:inherit; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide11"><div class="body1">
+<p><img src="img/part13/cpp.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>C++ language</h1>
+<p><strong>Bjarne Stroustrup</strong></p>
+<p>Impressed by SIMULA concepts during his PhD in Cambridge</p>
+<p>Reimplemented in BCPL for performance reasons</p>
+</div>
+<div class="fragment">
+<p><strong>Never again to attack a problem with unsuitable tools!</strong></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists bigger slide12"><div class="body">
+<h1>From C with Classes to C++</h1>
+<img src="img/part13/bell.png"/>
+<div>
+<h2>C with Classes (1979)</h2>
+<ul>
+<li>Classes with single inheritance</li>
+<li>All calls resolved statically</li>
+<li>Implemented via translation to C</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>C++ language (1983)</h2>
+<ul>
+<li>Virtual function support</li>
+<li>C programmers won't accept slow language!</li>
+<li>Zero overhead for unused features</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content two-column nologo slide13"><h1>Changing culture of C++</h1>
+<div class="body">
+<div>
+<p><strong>C++ in the 1980s</strong>
+<img src="img/part13/release.png" alt="" /></p>
+<p><em>Adding engineering prin-<br />
+ciples to hacker language</em></p>
+<p>"There never was<br />
+a C++ paper design"</p>
+</div>
+<div class="fragment">
+<p><strong>C++ after 1986</strong></p>
+<p><img src="img/part13/iso.png" alt="" /></p>
+<p><em>Engineering focus with managerial structure</em></p>
+<p>Standard governed by JTC1/SC22/WG21 committee</p>
+</div>
+</div>
+<style>.slide13 img { max-height:300px; margin-left:30px !important; } .slide13  p { font-size:24pt; line-height:1.2em; } .slide13  h1 { font-size:40pt; margin-bottom:40px; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide14"><div class="body">
+<h1>Object-orientation</h1>
+<h2>Enterprise Smalltalk</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide15"><div class="body1">
+<p><img src="img/part13/blue.jpg" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Blue book (1983)</h1>
+<p>Adele Goldberg convinces Xerox to release Smalltalk</p>
+<p><strong>First trusted partners</strong><br />
+HP, DEC, Intel, Tektronix</p>
+<p>Companies that can build<br />
+a machine to run it</p>
+<p>Uses Xerox Alto's clever microcoded processor</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists bigger slide16"><div class="body">
+<h1>Smalltalk at Tektronix</h1>
+<img src="img/part13/tektronix.jpg"/>
+<div>
+<h2>Tektronix company</h2>
+<ul>
+<li>Electronics manufacturer</li>
+<li>Implemented on regular machines</li>
+<li>"1 hour to render welcome screen"</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Magnolia workstation</h2>
+<ul>
+<li>
+Not implemented<br />
+"according to the book"
+</li>
+<li>Marketed as AI workstation in 1984</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide17"><h1>Tektronix</h1>
+<h2>Engineering with Smalltalk</h2>
+<ul>
+<li><i class='fa fa-computer'></i> Powerful software development system</li>
+<li><i class='fa fa-building'></i> Maths, expert systems, CAD, 3D</li>
+<li><i class='fa fa-user-group'></i> Ward Cunningham, Kent Beck collaboration</li>
+<li><i class='fa fa-brands fa-wikipedia-w'></i> Ideas on XP, design patterns, wiki</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide18"><div class="body">
+<h1>The rise of commercial Smalltalk</h1>
+<img src="img/part13/visualage.jpg"/>
+<div>
+<h2>ParcPlace Systems</h2>
+<ul>
+<li>Goldberg and L Peter Deutsch</li>
+<li>Later becomes VisualWork</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Digitalk</h2>
+<ul>
+<li>Run Smalltalk on 8086 DOS</li>
+<li>Later Visual Smalltalk Enterprise</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>IBM VisualAge Smalltalk</h2>
+<ul>
+<li>Natural successor to COBOL for many</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide19"><div class="body1">
+<p><img src="img/part13/java.gif" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Java (1995)</h1>
+<p>Sun failed to agree on licensing terms with ParcPlace Systems</p>
+<p><strong>Oak programming system</strong></p>
+<ul>
+<li>Portable virtual machine</li>
+<li>Applets for the web</li>
+</ul>
+<p><strong>The Better Way is Here Now</strong></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content two-column nologo slide20"><h1>Object-oriented methodology</h1>
+<div class="body">
+<div>
+<p><strong>How do you design<br />
+software using objects?</strong></p>
+<p>Objects as active actors<br />
+Responsibilities of objects</p>
+<p><img src="img/part13/doos.png" alt="" /></p>
+</div>
+<div class="fragment">
+<p><strong>From objects to software development processes</strong></p>
+<p>Objects support requirements analysis, team structuring</p>
+<p><img src="img/part13/uml.png" alt="" /></p>
+</div>
+</div>
+<style>.slide20 .body img { max-width:180px; margin-left:30px; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="largeicons  slide21"><h1>Struggle for control over a concept</h1>
+<ul>
+<li>
+<i class='fa fa-subscript'></i> <strong>Mathematical origins of objects</strong><br />
+<i class="placeholder"></i>SIMULA's roots in Algol and mathematical modelling
+</li>
+<li>
+<i class='fa fa-child-reaching'></i> <strong>Humanistic era of Smalltalk</strong><br />
+<i class="placeholder"></i>Personal dynamic media and new kind of literacy
+</li>
+<li>
+<i class='fa fa-jet-fighter'></i> <strong>Engineering view of Ada and C++</strong><br />
+<i class="placeholder"></i>Reliability needs control, not malleability
+</li>
+<li>
+<i class='fa fa-chart-diagram'></i> <strong>Managerial team structuring mechanism</strong><br />
+<i class="placeholder"></i>UML and new development methodologies
+</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide22"><div class="body">
+<h1>Cultures of Programming</h1>
+<h2><a href="/"><i class="fa fa-house"></i> Home</a> &nbsp;&nbsp;  <a href="14-xx.html"><i class="fa fa-arrow-right"></i>Continue to Part 14</a></h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section>
+			</div>
+		</div>
+
+		<script src="reveal/reveal.js"></script>
+		<link rel="stylesheet" href="reveal/plugin/highlight/style.css">
+		<script src="reveal/plugin/highlight/highlight.js"></script>
+		<script src="reveal/plugin/math/math.js"></script>
+		<script language="javascript" type="text/javascript">
+			Reveal.initialize({
+				plugins: [ RevealHighlight, RevealMath.KaTeX ],
+				hash:true,
+				pdfSeparateFragments: false,
+				transition:"none",
+				controls:false
+			});
+			websocket = new WebSocket("ws://" + window.location.host + "/websocket");
+			websocket.onmessage = function (evt) {
+				window.setTimeout(function(){ window.location.reload(); }, 1000);
+			};
+		</script>
+
+	</body>
+</html>
