@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Theory of Programming Languages</title>
+		<link rel="stylesheet" href="reveal/reveal.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<style type="text/css">
+
+ 			@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&family=Roboto:ital,wght@0,100;0,300;0,700;1,100&family=Titillium+Web:wght@200;400;600&display=swap');
+			.reveal .slides {
+				text-align:left;
+				xbackground:yellow;
+				color:#003657;
+			}
+			section {
+				height:620px; /* 700-60 */
+				width:900px !important; /* 960-60 */
+				padding:40px 30px 40px 30px;
+			}
+			.overview section {
+				width:960px !important;
+			}
+			h1 {
+				font:600 40pt 'Titillium Web', sans-serif;
+				padding:0px;
+				margin:0px;
+				color:#d22d40;
+				line-height:1.2em;
+			}
+			h2 {
+				font:200 34pt 'Titillium Web', sans-serif;
+				line-height:1.2em;
+				padding:0px;
+				margin:0px 0px 50px 0px;
+			}
+			p, li {
+				font:100 30pt 'Roboto', sans-serif;
+				margin:0px;
+				padding:0px;
+			}
+      p em, li em {
+        color:#d22d40;
+        font-style:normal;
+      }
+			h3 {
+				font:700 30pt 'Roboto', sans-serif;
+				margin:0px;
+				padding:0px;
+			}
+			h3 em {
+				font-style:normal;
+				font-weight:300;
+			}
+			strong {
+				font-weight:300;
+			}
+			a {
+				text-decoration:none;
+				color:#0065A0;
+			}
+			a:hover, a:active {
+				color:#0081CC;
+			}
+
+			blockquote p {
+				font-style:italic;
+			}
+
+			p code, li code {
+				font:400 22pt 'Roboto Mono', monospace;
+			}
+			pre code {
+				font:400 17pt 'Roboto Mono', monospace;
+			}
+			.smallcode pre code {
+				font-size:15pt;
+			}
+
+			pre {
+				margin:25px 0px 25px 50px;
+			}
+
+			.hljs-comment { color:#008000 !important; }
+
+			i { width:56px; text-align:left; }
+
+			.math { font-size:20pt; }
+
+			.lists p, .lists li { font-size:26pt; }
+			.lists ul { margin:10px 0px 40px 40px; padding:0px; }
+			.lists p { margin:10px 0px 40px 0px; }
+			.lists h1 { margin-bottom:40px; }
+			.lists h2 { margin:0px; padding:0px; font:300 30pt 'Roboto', sans-serif; }
+			.lists .decor { margin-top:20px; float:right; max-width:350px; max-height:400px; border:3px solid black; }
+			.lists .decor pre { margin:15px; padding:0px; }
+			.reveal .lists .body img { border:3px solid black; margin-top:20px; float:right; max-width:280px; max-height:350px; }
+			.reveal .lists.bigger .body img { max-width:340px; max-height:350px; }
+			.reveal .lists.smaller .body img { max-width:200px; max-height:200px; }
+			.reveal .lists.noborder .body img { border-style:none; }
+			.lists.condensed p, .lists.condensed li { font-size:24pt }
+			.lists.condensed p { margin:5px 0px 20px 0px; }
+			.lists.condensed h2 { font-size:28pt; }
+			.lists.condensed h1 { margin-bottom: 20px; }
+
+
+			.content h1 { margin-bottom:40px; }
+			.content h2 { margin-top:-40px; }
+			.content h3 { font-size:26pt; margin-bottom:20px; margin-top:0px; } /* was 40px */
+			.content p { margin-bottom:20px; }
+			.content p, .content li { font-size:26pt; }
+			.content.condensed h1 { margin-bottom:10px; }
+			.content.condensed p, .content.condensed li { font-size:22pt; }
+			.content.two-column .body div { width:450px; float:left; }
+			.content.three-column .body div { width:280px; margin-left:10px; margin-right:10px; float:left; }
+			.content.two-column pre, .content.two-column blockquote { margin-left:0px; }
+			.content.three-column img { max-width:200px; text-align:center; }
+			.content.three-column.smaller img { max-width:140px; text-align:center; margin-left:40px; }
+			.content img { max-width:100%; max-height:450px; border:3px solid black; }
+			.content.noborder img { border-style:none; }
+			.content.three-column h3, .content.two-column h3 { margin-bottom:30px; margin-top:0px; }
+
+			.largeicons p, .largeicons li { font-size:26pt; }
+			.largeicons h2, .icons h2 { margin-bottom:0px; }
+			.largeicons li, .icons li { list-style-type:none; padding:0px; margin:15px 0px 15px 0px; }
+			.largeicons ul, .icons ul { margin:50px 0px 0px 0px;padding:0px; }
+			.largeicons i.placeholder, .icons i.placeholder { width:65px; display:inline-block; }
+
+			.title h1 { margin-bottom:40px; }
+			.title h2 { margin-top:-40px; font-weight:200; }
+      .title p em { color:#003657; }
+			.title.swapped h1 { font-size:34pt; font-weight:200; margin-top:20px; }
+			.title.swapped h2 { margin-top:-30px; color:#d22d40; font-weight:400; }
+			.title h2 strong { font-weight:400; }
+			.title .body { position:absolute; bottom:40px; width:900px; }
+			.title .body p { margin:0px 0px 20px 0px; padding:0px; font-size:24pt; }
+			.title i { font-size:80%; width:32px; margin:0px 0px 0px 4px; }
+
+			.image .body1 { width:520px;margin-right:30px;height:620px;float:left;text-align:center; }
+			.image .body1 p { margin:50px 0px 0px 0px; }
+			.image .body1 img { max-width:500px;max-height:500px; border:3px solid black; }
+			.image h1 { font-size:32pt; margin-bottom:30px; }
+			.image h2 { font-size:32pt; margin-top:-30px; color:#d22d40; font-weight:400; }
+			.image p { margin-top:20px; font-size:26pt; }
+			.image .citation p { margin-top:-25px; margin-bottom:30px; }
+      .image.bigger .body1 { width:560px; }
+			.image.bigger .body1 img { max-width:540px; }
+			.image.smaller .body1 { width:460px; }
+			.image.smaller .body1 img { max-width:440px; }
+			.image.smaller2x .body1 { width:420px; }
+			.image.smaller2x .body1 img { max-width:380px; }
+			.image.noborder img { border-style:none; }
+			.image li { margin:0px; font-size:26pt; }
+			.image ul { position:relative; left:35px; }
+
+			.code .body1 { width:520px;margin-right:30px;height:620px;float:left;}
+			.code h1 { font-size:32pt; margin-bottom:30px; }
+			.code h2 { font-size:32pt; margin-top:-30px; color:#d22d40; font-weight:400; }
+			.code p { margin-top:20px; font-size:26pt; }
+			.code li { margin:0px; font-size:26pt; }
+			.code ul { position:relative; left:35px; }
+			.code .citation p { margin-top:-25px; margin-bottom:30px; }
+			.code.smaller .body1 { width:460px; }
+      .code.larger .body1 { width:560px; }
+
+			section.subtitle { height:auto; }
+			section.subtitle .body { padding:215px 0px 215px 0px; }
+
+			.mfflogo { position:absolute; right:30px; bottom:0px; width:120px; border-style:none !important; }
+			.nologo .mfflogo { display:none; }
+			@media print { .mfflogo { right:0px; bottom:0px; width:100px; } }
+
+			/* DECK-SPECIFIC */
+			#qr { position:absolute; right:-50px; bottom:-30px; width:150px; border:60px solid white; }
+		</style>
+	</head>
+	<body>
+
+		<div class="reveal">
+			<div class="slides">
+				<section><section class="title  slide1"><h1>NPRG085: <strong>Theory of Programming Languages</strong></h1>
+<h2>Adding functions to a small imperative language</h2>
+<div class="body">
+<p><strong>Tomáš Petříček</strong> and <strong>Vít Šefl</strong></p>
+<p><em><i class="fa fa-envelope"></i></em> <a href="mailto:petricek@d3s.mff.cuni.cz">petricek@d3s.mff.cuni.cz</a> | <a href="mailto:sefl@ksvi.mff.cuni.cz">sefl@ksvi.mff.cuni.cz</a><br />
+<em><i class="fa fa-globe"></i></em> <a href="https://bsky.app/profile/tomasp.net">@tomasp.net</a> &nbsp;|&nbsp; <a href="https://tomasp.net"><a href="https://tomasp.net">https://tomasp.net</a></a></p>
+</div>
+<style>.slide1 h1 { font-size:36pt; letter-spacing:-1px } .slide1  h2 { font-size:32pt; margin-top:-35px; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide2"><div class="body">
+<h1>Demo</h1>
+<h2>Why worry about functions</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="code  slide3"><div class="body1">
+<pre><code class="language-js">// Collect print operations
+// and run them all later
+function demo1() {
+  let ops = []
+  for(var i = 0; i &lt; 10; i++)
+    ops.push(() =&gt;
+      console.log("OP "+i));
+  for(var j = 0; j &lt; 10; j++)
+    ops[j]();
+}
+
+// Variable in second loop renamed
+function demo2() {
+  let ops = []
+  for(var i = 0; i &lt; 10; i++)
+    ops.push(() =&gt;
+      console.log("OP "+i));
+  for(var i = 0; i &lt; 10; i++)
+    ops[i]();
+}
+</code></pre>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Subtle interactions</h1>
+<p>Variable scoping<br />
+rules in JavaScript</p>
+<p>Difference between <code>var</code>, <code>let</code> and <code>const</code></p>
+<p>Mutable variables captured by lambda</p>
+<p><strong>Renaming a variable changes meaning!</strong></p>
+</div>
+</div>
+</div>
+<style>.slide3 .hljs-string { color:#a0a000 !important; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide4"><div class="body">
+<h1>Review</h1>
+<h2>What we have so far</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide5"><h1>Simple imperative language - Syntax</h1>
+<div class="body">
+<div>
+<p><img src="img/functions/l1syntax.png" alt="" /></p>
+</div>
+</div>
+<style>.slide5 h1 { margin-bottom:20px; font-size:34pt; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide6"><h1>Simple imperative language - Reduction</h1>
+<div class="body">
+<div>
+<p><img src="img/functions/l1reduction.png" alt="" /></p>
+</div>
+</div>
+<style>.slide6 h1 { margin-bottom:20px; font-size:34pt; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide7"><h1>Simple imperative language - Types</h1>
+<div class="body">
+<div>
+<p><img src="img/functions/l1typing.png" alt="" /></p>
+</div>
+</div>
+<style>.slide7 h1 { margin-bottom:20px; font-size:34pt; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide8"><h1>Limitations</h1>
+<h2>Simple imperative language</h2>
+<ul>
+<li><i class='fa fa-arrow-right'></i> Needs support for first-class functions!</li>
+<li><i class='fa fa-regular fa-square'></i> Simpler with evaluation contexts</li>
+<li><i class='fa fa-pen-to-square'></i> Declare new mutable references</li>
+<li><i class='fa fa-square-check'></i> Type check functions and references</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide9"><div class="body">
+<h1>Functions</h1>
+<h2>Syntax and variables</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="code  slide10"><div class="body1">
+<pre><code class="language-fsharp">// Add 2 and apply function
+(fun (x:int) -&gt; x + 2)
+(fun (x:int) -&gt; x + 2) 40
+
+// Add two numbers
+(fun (x:int) -&gt;
+  fun (y:int) -&gt; x + y)
+
+// Apply function once
+(fun (f:int -&gt; int) -&gt;
+  fun (x:int) -&gt; f x)
+
+// Apply function twice
+(fun (f:int -&gt; int) -&gt;
+  fun (x:int) -&gt; f (f x))
+</code></pre>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Example functions</h1>
+<p><strong>Church style notation</strong><br />
+Simpler type checking<br />
+Simpler preservation</p>
+<p><strong>Types and contexts</strong><br />
+Add function type<br />
+Variables in scope</p>
+<p><strong>First-class</strong><br />
+Arguments and results</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide11"><div class="body1">
+<p><img src="img/functions/defs.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Definition</h1>
+<h2>Adding functions</h2>
+<p><strong>Expressions:</strong> lambda, application, variable</p>
+<p><strong>Types:</strong> function<br />
+type constructor</p>
+<p><strong>Context:</strong> maps variables to types, ignoring references</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide12"><h1>Which of the three are the same? (1/2)</h1>
+<div class="body">
+<div>
+<p><img src="img/functions/subtle0.png" alt="" /></p>
+</div>
+</div>
+<style>.slide12 h1 { margin-bottom:20px; font-size:34pt; } .slide12  img { max-width:600px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide13"><h1>Which of the three are the same? (2/2)</h1>
+<div class="body">
+<div>
+<p><img src="img/functions/subtle1.png" alt="" /></p>
+</div>
+</div>
+<style>.slide13 h1 { margin-bottom:20px; font-size:34pt; } .slide13  img { max-width:600px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide14"><div class="body1">
+<p><img src="img/functions/subst.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Free variables<br> &amp; substitution</h1>
+<p><strong>Free variable</strong><br />
+Not bound by any<br />
+<code>fn (x:T) =&gt; ..</code></p>
+<p><strong>Substitution</strong><br />
+Replace free variable with an expression</p>
+<p>Capture-avoiding!</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide15"><div class="body">
+<h1>Functions</h1>
+<h2>Operational semantics</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide16"><h1>What is the result of this expression? (1/2)</h1>
+<div class="body">
+<div>
+<p><img src="img/functions/eval0.png" alt="" /></p>
+</div>
+</div>
+<style>.slide16 h1 { margin-bottom:20px; font-size:34pt; } .slide16  img { max-width:650px; max-height:1000px;}</style><img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide17"><h1>What is the result of this expression? (2/2)</h1>
+<div class="body">
+<div>
+<p><img src="img/functions/eval1.png" alt="" /></p>
+</div>
+</div>
+<style>.slide17 h1 { margin-bottom:20px; font-size:34pt; } .slide17  img { max-width:650px; max-height:1000px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide18"><div class="body">
+<h1>Evaluation strategies</h1>
+<img src="img/functions/eval1.png"/>
+<div>
+<h2>Call by value</h2>
+<ul>
+<li>Evaluate function and argument</li>
+<li>Substitute value for variable!</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Call by name</h2>
+<ul>
+<li>Evaluate function to a value</li>
+<li>Substitute expression for variable!</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Full beta reduction</h2>
+<ul>
+<li>Substitute anywhere in the expression</li>
+<li>Even inside the body of a lambda</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide19"><div class="body1">
+<p><img src="img/functions/cbv.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Call by value</h1>
+<p><strong>Eager languages</strong><br />
+OCaml, ML, F# and most non-functional</p>
+<p><strong>Easier to think about</strong><br />
+Performance</p>
+<p><strong>Some programs<br />
+may not reduce</strong><br />
+Loop in an unused argument</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide20"><div class="body1">
+<p><img src="img/functions/cbn.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Call by name</h1>
+<p><strong>Lazy languages</strong><br />
+Haskell... except that<br />
+it evaluates just once</p>
+<p><strong>Harder for thinking</strong><br />
+When exactly<br />
+what evaluates</p>
+<p><strong>Elegant patterns</strong><br />
+Lazy functional tricks!</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide21"><div class="body">
+<h1>Functions</h1>
+<h2>Type system</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide22"><div class="body1">
+<p><img src="img/functions/fntypes.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Typing functions</h1>
+<p><strong>Variable context</strong></p>
+<p>Variables in scope<br />
+Lambda adds variable<br />
+Shared in application</p>
+</div>
+<div class="fragment">
+<p><strong>Possible variants</strong></p>
+<p>Context split between sub-expressions</p>
+<p>Control variable use!</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide23"><h1>Revisiting the properties</h1>
+<div class="body">
+<div>
+<h3>Theorem (Progress)</h3>
+<p>If <span class="math">\(\Gamma \vdash e : \tau\)</span> and <span class="math">\(dom(\Gamma)\subseteq dom(s)\)</span> then either <span class="math">\(e\)</span> is a<br />
+value or there exist <span class="math">\(e', s'\)</span> such that <span class="math">\(\langle e, s \rangle \rightarrow \langle e', s'\rangle\)</span>.</p>
+<br>
+</div>
+<div class="fragment">
+<h3>Theorem (Preservation)</h3>
+<p>If <span class="math">\(\Gamma \vdash e : \tau\)</span> and <span class="math">\(dom(\Gamma) \subseteq dom(s)\)</span> and
+<span class="math">\(\langle e, s \rangle \rightarrow \langle e', s'\rangle\)</span><br />
+then <span class="math">\(\Gamma \vdash e' : \tau\)</span>
+and <span class="math">\(dom(\Gamma) \subseteq dom(s')\)</span>.</p>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide24"><div class="body">
+<h1>References</h1>
+<h2>Revisiting references</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="code  slide25"><div class="body1">
+<pre><code class="language-fsharp">// Values of type 'T ref'
+let a = ref 0
+a := 10
+!a + !a
+
+// Evaluation strategy
+let a = ref 0
+(fun x -&gt; a := 10; x)
+   (a := 20; 5)
+</code></pre>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>References</h1>
+<p>Three primitives</p>
+<ul>
+<li>Create reference</li>
+<li>Set value</li>
+<li>Read value</li>
+</ul>
+<p>Value of a type <code>T ref</code></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide26"><div class="body1">
+<p><img src="img/functions/refdef.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>References</h1>
+<p>Three primitives</p>
+<ul>
+<li>Create reference</li>
+<li>Set value</li>
+<li>Read value</li>
+</ul>
+<p>Value of a type <code>T ref</code></p>
+<p>New kind of value <span class="math">\(l\)</span> created by <code>ref e</code></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image bigger slide27"><div class="body1">
+<p><img src="img/functions/refeval.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Evaluation</h1>
+<p><strong>Evaluation context</strong></p>
+<p>To simplify the rules</p>
+<p><strong>Handling locations</strong></p>
+<p>Create a fresh name</p>
+<p>Assignment and read as before</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide28"><div class="body1">
+<p><img src="img/functions/refty.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Type system</h1>
+<p><strong>First-class value</strong></p>
+<p>Compatible with functions</p>
+<p>Create references<br />
+to references!</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide29"><div class="body">
+<h1>Conclusions</h1>
+<h2>Functions and references</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide30"><div class="body1">
+<p><img src="img/functions/strategies.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Evaluation strategies</h1>
+<p><strong>Capturing the essence of<br />
+working with functions!</strong></p>
+<p>Not useful as an imple&shy;mentation strategy</p>
+<p>Three main strategies<br />
+fit on one slide!</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="code  slide31"><div class="body1">
+<pre><code class="language-fsharp">// List of operations
+let ops = ref []
+let add f = ops := f :: !ops
+
+// Mutable index variable
+let i = ref 0
+while !i &lt; 10 do
+  add (fun () -&gt; print !i)
+
+// Immutable index variable
+for j in 0 .. 9 do
+  add (fun () -&gt; print j)
+</code></pre>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Original problem</h1>
+<p>Similar example in F#</p>
+<p><strong>Our tiny language has<br />
+almost all we need!</strong></p>
+<p>How lambda functions interact with refs?</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide32"><h1>Conclusions</h1>
+<h2>Small imperative language</h2>
+<ul>
+<li><i class='fa fa-hammer'></i> Methodology rather than specific theory!</li>
+<li><i class='fa fa-table'></i> Model concurrency, dataviz, spreadsheets</li>
+<li><i class='fa fa-gears'></i> Explain subtle details of how things work</li>
+<li><i class='fa fa-bug-slash'></i> Proofs helpful for finding bugs</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section>
+			</div>
+		</div>
+
+		<script src="reveal/reveal.js"></script>
+		<link rel="stylesheet" href="reveal/plugin/highlight/style.css">
+		<script src="reveal/plugin/highlight/highlight.js"></script>
+		<script src="reveal/plugin/math/math.js"></script>
+		<script language="javascript" type="text/javascript">
+			Reveal.initialize({
+				plugins: [ RevealHighlight, RevealMath.KaTeX ],
+				hash:true,
+				pdfSeparateFragments: false,
+				transition:"none",
+				controls:false
+			});
+			websocket = new WebSocket("ws://" + window.location.host + "/websocket");
+			websocket.onmessage = function (evt) {
+				window.setTimeout(function(){ window.location.reload(); }, 1000);
+			};
+		</script>
+
+	</body>
+</html>
