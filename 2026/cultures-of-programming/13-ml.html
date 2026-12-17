@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Cultures of Programming - Part 13 - The enterprise age of object-orientation</title>
+		<link rel="stylesheet" href="reveal/reveal.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<link rel="stylesheet" href="img/fonts/futura.css">
+		<style type="text/css">
+			.reveal .slide-background { background:#F1DEC2; }
+		</style>
+		<style type="text/css">
+			@import url('https://fonts.googleapis.com/css2?family=Felipa&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+			/*
+			dark blue #153374
+			light blue #2C68AC
+			beige #F1DEC2
+			*/
+			.reveal .slides {
+				text-align:left;
+				color:#153374;
+			}
+			section {
+				height:620px; /* 700-60 */
+				width:900px !important; /* 960-60 */
+				padding:40px 30px 40px 30px;
+			}
+			.overview section {
+				width:960px !important;
+			}
+			h1 {
+				font:400 46pt 'Futura Std', serif;
+				padding:0px;
+				margin:0px;
+				color:#153374;
+				line-height:1.15em;
+			}
+			h2 {
+				font:300 40pt 'Futura Std', serif;
+				line-height:1.2em;
+				padding:0px;
+				margin:0px 0px 50px 0px;
+			}
+			p, li {
+				font:300 32pt 'Futura Std', sans-serif;
+				margin:0px;
+				padding:0px;
+			}
+			h3 {
+				font:600 30pt 'Futura Std', sans-serif;
+				color:yellow;
+				margin:0px;
+				padding:0px;
+			}
+			strong {
+				font-weight:500;
+			}
+			a {
+				text-decoration:none;
+				color:#2C68AC;
+			}
+			a:hover, a:active {
+				color:#2C68AC;
+			}
+
+			blockquote p {
+				font-style:italic;
+			}
+
+			p code, li code {
+				font:400 22pt 'Roboto Mono', monospace;
+			}
+			pre {
+				background:#2C68AC;
+				border-radius:20px;
+			}
+			pre code {
+				font:400 17pt 'Roboto Mono', monospace;
+			}
+			pre code.hljs {
+				color:white;
+				background:transparent;
+			}
+			.smallcode pre code {
+				font-size:12pt;
+			}
+
+			pre {
+				margin:25px 0px 25px 50px;
+			}
+
+			.hljs-comment { color:yellow !important; }
+
+			i { width:56px; text-align:left; }
+
+			.math { font-size:20pt; }
+
+			.lists p, .lists li { font-size:26pt; color:#2C68AC; }
+			.lists ul { margin:10px 0px 40px 40px; padding:0px; }
+			.lists p { margin:10px 0px 40px 0px; }
+			.lists h1 { margin-bottom:40px; }
+			.lists h2 { margin:0px; padding:0px; font:300 30pt 'Roboto', sans-serif; }
+			.lists .decor { margin-top:20px; float:right; max-width:350px; max-height:400px; border:3px solid black; }
+			.lists .decor pre { margin:15px; padding:0px; }
+			.reveal .lists .body img { border:3px solid black; margin-top:20px; float:right; max-width:280px; max-height:350px; }
+			.reveal .lists.bigger .body img { max-width:340px; max-height:350px; }
+      .reveal .lists.bigger2x .body img { max-width:400px; max-height:400px; }
+			.reveal .lists.smaller .body img { max-width:200px; max-height:200px; }
+			.reveal .lists.noborder .body img { border-style:none; }
+			.lists.condensed p, .lists.condensed li { font-size:24pt }
+			.lists.condensed p { margin:5px 0px 20px 0px; }
+			.lists.condensed h2 { font-size:28pt; }
+			.lists.condensed h1 { margin-bottom: 20px; }
+
+			.content h1 { margin-bottom:40px; }
+			.content h2 { margin-top:-40px; }
+			.content h3 { font-size:32pt; margin-bottom:20px; margin-top:40px; }
+			.content p { margin-bottom:20px; color:#2C68AC; }
+			.content p strong { color:#153374; }
+      .content p em { font-weight:400; font-style:normal; }
+			.content.two-column p { margin-bottom:5px; }
+			.content p, .content li { font-size:26pt; }
+			.content.condensed h1 { margin-bottom:10px; }
+			.content.condensed p, .content.condensed li { font-size:22pt; }
+			.content.two-column .body div { width:450px; float:left; }
+			.content.three-column .body div { width:280px; margin-left:10px; margin-right:10px; float:left; }
+			.content.three-column img { max-width:240px; text-align:center; }
+			.content.three-column.smaller img { max-width:140px; text-align:center; margin-left:40px; }
+			.content img { max-width:100%; max-height:450px; border:3px solid black; }
+			.content.two-column img { max-width:70%; margin-top:20px; margin-left:0px; }
+			.content.noborder img { border-style:none; }
+			.content.three-column h3, .content.two-column h3 { margin-bottom:5px; margin-top:0px; }
+
+			.largeicons p, .largeicons li { font-size:28pt; }
+			.largeicons h2, .icons h2 { margin-bottom:0px; margin-top:10px; font-size:34pt; }
+			.largeicons li, .icons li { list-style-type:none; padding:0px; margin:15px 0px 15px 0px; color:#2C68AC; }
+			.largeicons ul, .icons ul { margin:50px 0px 0px 0px;padding:0px; }
+			.largeicons i.placeholder, .icons i.placeholder { width:65px; display:inline-block; }
+
+			.title h1 { margin-bottom:40px; font-size:40pt; font-weight:400 }
+			.title h2 { margin-top:-20px; font-size:34pt; font-weight:200; color:#2C68AC; }
+			.title li { font-size:30pt; margin-bottom:20px; }
+			.title .body { position:absolute; bottom:0px; width:900px; }
+			.title .body p { margin:0px 0px 20px 0px; padding:0px; font-size:26pt; }
+			.title i { font-size:80%; width:32px; margin:0px 0px 0px 4px; }
+      .title.blue h1, .title.blue h2, .title.blue p { color:#F1DEC2; }
+      .title.blue a { color:#F1DEC2; text-decoration:underline; }
+
+			.image .body1 { width:520px;margin-right:30px;height:620px;float:left;text-align:center; }
+			.image .body1 img { max-width:500px;max-height:500px; border:5px solid black; }
+			.image h1 { font-size:32pt; margin-bottom:30px; }
+			.image p { margin-top:20px; font-size:26pt; color:#2C68AC; }
+			.image .citation p { margin-top:-25px; margin-bottom:30px; }
+			.image.smaller .body1 { width:460px; }
+			.image.smaller .body1 img { max-width:440px; }
+      .image.smaller2x .body1 { width:400px; }
+			.image.smaller2x .body1 img { max-width:400px; }
+			.image.larger .body1 { width:570px; }
+			.image.larger .body1 img { max-width:550px; }
+			.image.noborder img { border-style:none; }
+			.image li { margin:0px; font-size:26pt; }
+			.image ul { position:relative; left:35px; }
+
+			.code .body1 { width:520px;margin-right:30px;height:620px;float:left;}
+			.code h1 { font-size:32pt; margin-bottom:30px; }
+			.code h2 { font-size:32pt; margin-top:-30px; color:yellow; font-weight:400; }
+			.code p { margin-top:20px; font-size:26pt; color:#2C68AC; }
+			.code .citation p { margin-top:-25px; margin-bottom:30px; }
+			.code.smaller .body1 { width:460px; }
+			.code.larger .body1 { width:580px; }
+			.code pre { margin-left:0px; padding:20px; }
+
+			section.subtitle { height:auto; }
+			section.subtitle .body { padding:215px 0px 215px 0px; }
+			section.subtitle h1 { font-size:55pt; font-family:Felipa; margin-bottom:12px; }
+			section.subtitle h2 { font-size:35pt; font-family:Felipa; }
+
+			.mfflogo { position:absolute; right:30px; bottom:0px; width:140px; border-style:none !important; }
+			.nologo .mfflogo { display:none; }
+			@media print { .mfflogo { right:0px; bottom:0px; width:100px; } }
+		</style>
+	</head>
+	<body>
+
+		<div class="reveal">
+			<div class="slides">
+				<section><section class="title blue slide1"data-background="img/part13/poly-large-blue.png" ><h1>The rise and fall of a unified notion of a type</h1>
+<h2>Cultures of Programming &mdash; Part <em>13</em></h2>
+<div class="body">
+<p><strong>Tomas Petricek</strong>, Charles University, Prague</p>
+<p><em><i class="fa fa-envelope"></i></em> <a href="mailto:tomas@tomasp.net">tomas@tomasp.net</a><br />
+<em><i class="fa fa-globe"></i></em> <a href="https://tomasp.net">https:/<span style="margin:0px 0px 0px -12px">/</span>tomasp.net</a><br />
+<em><i class="fa-brands fa-bluesky"></i></em> <a href="https://bsky.app/profile/tomasp.net">@tomasp.net</a></p>
+</div>
+<style>.slide1 h2 em { font-style:normal; letter-spacing:-8px; } .slide1  h1 { letter-spacing:-1.5px; font-size:38pt; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide2"><h1>Types in programming</h1>
+<h2>Story so far, 1908&mdash;1975</h2>
+<ul>
+<li><i class='fa fa-arrows-spin'></i> Types to avoid logical paradoxes</li>
+<li><i class='fa fa-sack-xmark'></i> Data types modelled as sets</li>
+<li><i class='fa fa-marker'></i> Syntactic checking discipline</li>
+<li><i class='fa fa-mask'></i> Abstract data types for information hiding</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide3"><div class="body">
+<h1>LCF</h1>
+<h2>Interactive theorem proving</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide4"><div class="body">
+<h1>Robin Milner &amp; theorem proving</h1>
+<img src="img/part13/milner.jpg"/>
+<div>
+<h2>Automatic theorem provers</h2>
+<ul>
+<li>
+Logic to understand machine,<br />
+machine to work in logic
+</li>
+<li>"Shattered with the difficulty"</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Human not artificial intelligence</h2>
+<ul>
+<li>Time-sharing enables interactivity</li>
+<li>Dana Scott's new LCF formalism</li>
+<li>Stanford LCF prover (1971)</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content two-column slide5"><h1>The development of LCF</h1>
+<div class="body">
+<div>
+<p><strong>Stanford LCF (1971)</strong></p>
+<p><img src="img/part13/stanford.png" alt="" /></p>
+<ul>
+<li>Issue commands to trans&shy;form definitions &amp; goals</li>
+<li>Proof checker with simp&shy;lification; tedious to use!</li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>Edinburgh LCF (1973)</strong></p>
+<p><img src="img/part13/edinburgh.png" alt="" /></p>
+<ul>
+<li>Meta-language to auto&shy;mate proof construction</li>
+<li>Ensure only correct operations allowed</li>
+</ul>
+</div>
+</div>
+<style>.slide5 img { max-width:40% !important; margin-left:60px !important; } .slide5  ul { margin-right:60px; margin-left:-40px !important;}</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide6"><div class="body1">
+<p><img src="img/part13/ml.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>LCF/ML</h1>
+<p>Proving <span class="math">\(X = X \vee X\)</span><br />
+in Boolean algebra</p>
+<br>
+</div>
+<div class="fragment">
+<p><strong>ML language</strong></p>
+<ul>
+<li>
+Functional, inspired<br />
+by ISWIM and LISP
+</li>
+<li>
+Can write functions,<br />
+use recursion, etc.
+</li>
+</ul>
+</div>
+</div>
+</div>
+<style>.slide6 .body1 img { margin-top:40px; border:solid 10px #2C68AC; border-radius:20px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="largeicons  slide7"><h1>Types in LCF/ML (1978)</h1>
+<ul>
+<li>
+<i class='fa fa-search'></i> <strong>Abstract data types</strong>  <br />
+<i class="placeholder"></i>Proof terms created in correct ways
+</li>
+<li>
+<i class='fa fa-shapes'></i> <strong>Data types</strong>  <br />
+<i class="placeholder"></i>Convenient programming patterns
+</li>
+<li>
+<i class='fa fa-square-check'></i> <strong>Type checking</strong>  <br />
+<i class="placeholder"></i>Static correctness guarantees
+</li>
+<li>
+<i class='fa fa-frog'></i> <strong>Polymorphic type system</strong>  <br />
+<i class="placeholder"></i>Writing reusable higher-order functions
+</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide8"><div class="body">
+<div>
+<p><img src="img/part13/poly.png" alt="" /></p>
+<p><strong>Edinburgh ML</strong><br />
+Functions, tuples, unions and polymorphism<br />
+Original mathematical and formal focus</p>
+<p><strong>ML under VMS</strong><br />
+Fast VAX binary, records and tagged unions<br />
+Engineering and hacker culture</p>
+<p><em>Many different versions of ML!</em></p>
+</div>
+</div>
+<style>.slide8 img { max-width:600px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x slide9"><div class="body1">
+<p><img src="img/part13/sml.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Formal specification</h1>
+<p><strong>Syntax as well as semantics</strong></p>
+<p>Dynamic (operational)<br />
+and static (type system)</p>
+<p>Book provides definiton<br />
+only, no formal proofs.</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide10"><div class="body">
+<h1>Types as a lightweight formal method</h1>
+<img src="img/part13/tapl.jpg"/>
+<div>
+<h2>Defined a research programme</h2>
+<p>Techniques "modest enough that automatic checkers can [be] applied by program&shy;mers unfamiliar with the underlying theories." Most popular are type systems!</p>
+</div>
+<div class="fragment">
+<h2>Type systems for checking</h2>
+<ul>
+<li>Define static and dynamic semantics</li>
+<li>Prove correctness property</li>
+<li>Concurrency, memory use, networking, ...</li>
+</ul>
+</div>
+</div>
+<style>.slide10 h1 { letter-spacing:-1px; font-size:40pt; }</style><img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide11"><div class="body">
+<h1>Type theories</h1>
+<h2>Revisiting theorem proving</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller2x nologo slide12"><div class="body1">
+<p><img src="img/part13/automath.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Automath</h1>
+<div class="citation">
+<p>(de Bruijn, 1968)</p>
+</div>
+<p><strong>Interactive prover based on Curry-Howard correspondence</strong></p>
+<p>To prove that <span class="math">\(P \rightarrow (Q \rightarrow P)\)</span><br />
+write a function <span class="math">\(P \rightarrow (Q \rightarrow P)\)</span></p>
+</div>
+<div class="fragment">
+<br>
+<p><strong>Proofs are programs</strong></p>
+<pre><code class="language-text">function(p) {
+  return function(q) { return p; }
+}
+</code></pre>
+</div>
+</div>
+</div>
+<style>.slide12 pre { margin-left:420px; background:inherit; } .slide12  pre code { font-size:17pt; color:#2C68AC; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="largeicons nologo slide13"><h1>Logical foundations</h1>
+<ul>
+<li>
+<i class='fa fa-circle-dot'></i> <strong>Logic for Computable Functions</strong> (Scott, 1969)<br />
+<i class="placeholder"></i>Logic for reasoning with domain-theoretic model
+</li>
+<li>
+<i class='fa fa-computer'></i> <strong>Dependent types in AUTOMATH</strong> (de Bruijn, 1967)<br />
+<i class="placeholder"></i>Minimal typed <span class="math">\(\lambda\)</span>-calculus based system
+</li>
+<li>
+<i class='fa fa-gift'></i> <strong>Martin-Löf type theory</strong> (Martin-Löf, 1971)<br />
+<i class="placeholder"></i>Links constructivist mathematics and programming
+</li>
+<li>
+<i class='fa fa-shapes'></i> <strong>Calculus of Constructions</strong> (Coquand &amp; Huet, 1985)<br />
+<i class="placeholder"></i>Expressive system with minimal number of primitives
+</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide14"><div class="body">
+<h1>Proofs and programs</h1>
+<img src="img/part13/prog.jpg"/>
+<div>
+<h2>Martin-Löf type theory</h2>
+<p>"Well suited as a theory for program const&shy;ruction since it is
+possible to express both specifications and programs within the same
+formalism."</p>
+<p>"Furthermore, the proof rules can be used to derive a correct program
+from a specification as well as to verify that
+a given program has a certain property."</p>
+</div>
+</div>
+<style>.slide14 .body img { max-width:180px !important; margin-top:20px; margin-left:20px; margin-bottom:70px; } .slide14  p { letter-spacing:-0.5px; font-size:26pt;}</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image smaller slide15"><div class="body1">
+<p><img src="img/part13/alf-editor.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>ALF prover</h1>
+<p>Chalmers University (90s)
+Martin-Löf type theory</p>
+<p><strong>Interactive editor</strong><br />
+Tactics to construct programs<br />
+Refine goals and definitions</p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="code larger slide16"><div class="body1">
+<pre><code class="language-text">PrintfType :: String -&gt; #
+PrintfType "" = String
+PrintfType ('%':'d':cs) = Int -&gt; PrintfType cs
+PrintfType ('%':'s':cs) = String -&gt; PrintfType cs
+PrintfType ('%': _ :cs) = PrintfType cs
+PrintfType ( _ :cs) = Printf Type cs
+
+printf :: (fmt::String) -&gt; PrintfType fmt
+</code></pre>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>Cayenne</h1>
+<div class="citation">
+<p>(Augustsson, 1998)</p>
+</div>
+<p><strong>Dependent types</strong>
+Compute at the type level with<br />
+<span class="math">\(\forall\)</span> and <span class="math">\(\exists\)</span> in logic</p>
+<p><strong>Practical aims!</strong></p>
+</div>
+</div>
+</div>
+<style>.slide16 pre code { font-size:13.5pt; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="icons  slide17"><h1>Type theories</h1>
+<ul>
+<li><i class='fa fa-square-check'></i> Types for both programming and proving</li>
+<li><i class='fa fa-link'></i> Dependent types add expressivity</li>
+<li><i class='fa fa-arrows-turn-right'></i> Extracting programs from proofs</li>
+<li><i class='fa fa-robot'></i> Early work inspired Rocq, LEAN and more</li>
+<li><i class='fa fa-square-caret-down'></i> Interactive programming model</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide18"><div class="body">
+<h1>Types in practice</h1>
+<h2>Engineering with types</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide19"><div class="body">
+<h1>Types and developer tools</h1>
+<img src="img/part13/vc4.png"/>
+<div>
+<h2>Visual C++ 4.0 ('95)</h2>
+<ul>
+<li>Object-oriented programming classes</li>
+<li>Types for navigation</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Type information</h2>
+<ul>
+<li>Code completion</li>
+<li>Types as documentation</li>
+<li>Types as engineering tool</li>
+</ul>
+</div>
+</div>
+<style>.slide19 .body img { max-width:500px !important; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="image  slide20"><div class="body1">
+<p><img src="img/part13/ts.png" alt="" /></p>
+</div><div class="body2">
+<div class="body">
+<div>
+<h1>TypeScript</h1>
+<div class="citation">
+<p>(Microsoft, 2012)</p>
+</div>
+<p><strong>Types for JavaScript</strong></p>
+<p>Help with large-scale development</p>
+<p>Documentation for JavaScript libraries</p>
+<p><strong>Types based on existing JS coding patterns</strong></p>
+</div>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide21"><div class="body">
+<h1>Types in TypeScript are unsound</h1>
+<img src="img/part13/tssm.png"/>
+<div>
+<h2>Design tradeoff</h2>
+<p>"100% soundness is not a design goal. Soundness, usability, and complexity form a trade-off triangle. There's no such thing as a sound, simple, useful type system"</p>
+</div>
+<div class="fragment">
+<h2>Many sources of complexity</h2>
+<ul>
+<li>External JavaScript libraries</li>
+<li>Typical JavaScript coding patterns</li>
+<li>Type systems grows over time</li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide22"><div class="body">
+<h1>Meaning of types</h1>
+<h2>From sets to relations</h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section><section class="content  slide23"><div class="body">
+<div>
+<p><img src="img/part13/wb.png" alt="" /></p>
+<p><strong>F# type providers for external data</strong><br />
+Access via auto-completion in editors<br />
+Real-world entities in the type system</p>
+</div>
+</div>
+<style>.slide23 img { max-width:760px; }</style><img src="img/cuni.png" class="mfflogo" /></section><section class="lists  slide24"><div class="body">
+<h1>Tracking units with types</h1>
+<img src="img/part13/orbiter.jpg"/>
+<div>
+<h2>Mars Climate Orbiter</h2>
+<ul>
+<li>
+Crashed because of imperial<br />
+and metric unit mismatch
+</li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Checking units of measure</h2>
+<ul>
+<li><code>10&lt;m^2&gt;</code> not equal <code>10&lt;ft^2&gt;</code></li>
+</ul>
+</div>
+<div class="fragment">
+<h2>Meaning based on relational model!</h2>
+<ul>
+<li>Assume <code>f : int&lt;'u&gt; -&gt; int&lt;'u^2&gt;</code></li>
+<li>It holds that if <span class="math">\(f(kx)\)</span> then <span class="math">\(k^2f(x)\)</span></li>
+</ul>
+</div>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="largeicons  slide25"><h1>Unifying the notion of types?</h1>
+<ul>
+<li>
+<i class='fa fa-book'></i> <strong>Not a story of applied theory</strong><br />
+<i class="placeholder"></i>Multiple origins that add different perspectives
+</li>
+<li>
+<i class='fa fa-signature'></i> <strong>Same name used differently</strong><br />
+<i class="placeholder"></i>Sharing encourages exchange of ideas
+</li>
+<li>
+<i class='fa fa-layer-group'></i> <strong>Multiple levels of evolution</strong><br />
+<i class="placeholder"></i>Intuition, implementations, formal models
+</li>
+<li>
+<i class='fa fa-atom'></i> <strong>Is type a coherent concept?</strong><br />
+<i class="placeholder"></i>Entity shared by multiple cultures
+</li>
+</ul>
+<img src="img/cuni.png" class="mfflogo" /></section></section><section><section class="subtitle  slide26"><div class="body">
+<h1>Cultures of Programming</h1>
+<h2><a href="/"><i class="fa fa-house"></i> Home</a> &nbsp;&nbsp;  <a href="14-objects.html"><i class="fa fa-arrow-right"></i>Continue to Part 14</a></h2>
+</div>
+<img src="img/cuni.png" class="mfflogo" /></section></section>
+			</div>
+		</div>
+
+		<script src="reveal/reveal.js"></script>
+		<link rel="stylesheet" href="reveal/plugin/highlight/style.css">
+		<script src="reveal/plugin/highlight/highlight.js"></script>
+		<script src="reveal/plugin/math/math.js"></script>
+		<script language="javascript" type="text/javascript">
+			Reveal.initialize({
+				plugins: [ RevealHighlight, RevealMath.KaTeX ],
+				hash:true,
+				pdfSeparateFragments: false,
+				transition:"none",
+				controls:false
+			});
+			websocket = new WebSocket("ws://" + window.location.host + "/websocket");
+			websocket.onmessage = function (evt) {
+				window.setTimeout(function(){ window.location.reload(); }, 1000);
+			};
+		</script>
+
+	</body>
+</html>
